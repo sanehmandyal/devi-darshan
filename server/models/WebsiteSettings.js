@@ -33,9 +33,9 @@ const settingsSchema = new mongoose.Schema(
       googleMapsUrl: { type: String, default: '' },
     },
     contact: {
-      phone: { type: String, default: '+919953936573' },
-      phoneDisplay: { type: String, default: '+91 99539 36573' },
-      whatsappNumber: { type: String, default: '919953936573' },
+      phone: { type: String, default: '+919418405986' },
+      phoneDisplay: { type: String, default: '+91 94184 05986' },
+      whatsappNumber: { type: String, default: '919418405986' },
       // Owner confirms the number is WhatsApp-enabled; when false, WhatsApp buttons are hidden.
       whatsappEnabled: { type: Boolean, default: true },
       whatsappGreeting: { type: String, default: 'Hello Devi Darshan Taxi Service, I would like to enquire about a taxi booking.' },

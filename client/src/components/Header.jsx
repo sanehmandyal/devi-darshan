@@ -43,7 +43,8 @@ export default function Header() {
     `rounded-md px-3 py-2 text-[0.95rem] font-semibold transition ${isActive ? (solid ? 'text-forest-700 underline decoration-gold decoration-2 underline-offset-8' : 'text-cream underline decoration-gold decoration-2 underline-offset-8') : solid ? 'text-charcoal hover:text-forest-700' : 'text-cream/90 hover:text-cream'}`;
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition duration-300 ${solid ? 'bg-cream-50/95 shadow-sm backdrop-blur' : 'bg-transparent'}`}>
+    <>
+      <header className={`fixed inset-x-0 top-0 z-50 transition duration-300 ${solid ? 'bg-cream-50/95 shadow-sm backdrop-blur' : 'bg-transparent'}`}>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-md focus:bg-gold focus:px-4 focus:py-2">Skip to content</a>
       <div className="container-x flex h-[4.5rem] items-center justify-between gap-4">
         <Link to="/" aria-label={`${settings.business.name} home`}><Logo business={settings.business} light={!solid} /></Link>
@@ -75,9 +76,10 @@ export default function Header() {
           {open ? <X size={26} /> : <Menu size={26} />}
         </button>
       </div>
+      </header>
 
       {open && (
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[4.5rem] overflow-y-auto bg-cream-50 lg:hidden">
+        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[4.5rem] z-40 overflow-y-auto bg-cream-50 lg:hidden">
           <nav className="container-x flex flex-col py-4" aria-label="Mobile">
             {navItems.map((n) => (
               <NavLink key={n.to} to={n.to} end={n.to === '/'} className={({ isActive }) => `border-b border-sand py-4 font-display text-2xl ${isActive ? 'text-forest-700' : 'text-charcoal'}`}>{n.label}</NavLink>
@@ -90,6 +92,6 @@ export default function Header() {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }

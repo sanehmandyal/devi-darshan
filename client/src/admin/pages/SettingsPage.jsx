@@ -50,9 +50,9 @@ export default function SettingsPage() {
 
         <div className="space-y-6">
           <Card title="Phone and WhatsApp" footer={<Save groups={['contact']} label="Contact details" />}>
-            <TextField label="Phone (for calling links)" value={c.phone} onChange={(v) => set('contact', 'phone', v)} hint="Digits with country code, e.g. +919953936573" />
+            <TextField label="Phone (for calling links)" value={c.phone} onChange={(v) => set('contact', 'phone', v)} hint="Digits with country code, e.g. +919418405986" />
             <TextField label="Phone (as displayed)" value={c.phoneDisplay} onChange={(v) => set('contact', 'phoneDisplay', v)} />
-            <TextField label="WhatsApp number" value={c.whatsappNumber} onChange={(v) => set('contact', 'whatsappNumber', v)} hint="Digits only with country code, e.g. 919953936573" />
+            <TextField label="WhatsApp number" value={c.whatsappNumber} onChange={(v) => set('contact', 'whatsappNumber', v)} hint="Digits only with country code, e.g. 919418405986" />
             <Checkbox label="Show WhatsApp buttons" checked={c.whatsappEnabled} onChange={(v) => set('contact', 'whatsappEnabled', v)} hint="Turn on only after confirming this number is active on WhatsApp." />
             <TextField label="Default WhatsApp message" value={c.whatsappGreeting} onChange={(v) => set('contact', 'whatsappGreeting', v)} />
           </Card>

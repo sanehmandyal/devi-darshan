@@ -19,9 +19,9 @@ export const DEFAULT_SETTINGS = {
     googleMapsUrl: '',
   },
   contact: {
-    phone: '+919953936573',
-    phoneDisplay: '+91 99539 36573',
-    whatsappNumber: '919953936573',
+    phone: '+919418405986',
+    phoneDisplay: '+91 94184 05986',
+    whatsappNumber: '919418405986',
     whatsappEnabled: true,
     whatsappGreeting: 'Hello Devi Darshan Taxi Service, I would like to enquire about a taxi booking.',
   },

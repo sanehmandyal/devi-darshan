@@ -324,5 +324,11 @@ export async function ensureStarterData() {
     );
     changed = true;
   }
+  if (settings.contact?.phone === '+919953936573') {
+    settings.contact.phone = '+919418405986';
+    settings.contact.phoneDisplay = '+91 94184 05986';
+    settings.contact.whatsappNumber = '919418405986';
+    changed = true;
+  }
   if (changed) await settings.save();
 }

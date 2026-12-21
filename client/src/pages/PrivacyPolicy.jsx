@@ -14,7 +14,7 @@ Data Protection & Sharing
 We do not sell, rent, or trade your personal contact details with third parties. We do not collect or store online card or bank payment credentials on this website.
 
 Your Choices & Contact
-If you would like to update or remove your booking request details, please call us on +91 99539 36573 or reach out via WhatsApp.`;
+If you would like to update or remove your booking request details, please call us on +91 94184 05986 or reach out via WhatsApp.`;
 
 export default function PrivacyPolicy() {
   const { settings } = useSite();
