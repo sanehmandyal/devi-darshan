@@ -1,0 +1,45 @@
+// Verified business details supplied by the owner. Used as a fallback if the API is unreachable.
+export const DEFAULT_SETTINGS = {
+  business: {
+    name: 'Devi Darshan Taxi Service',
+    hindiName: 'देवी दर्शन टैक्सी सर्विस',
+    category: 'Taxi Service',
+    address: 'M4G5+RG4, Amb, Himachal Pradesh 177203, India',
+    locality: 'Amb',
+    district: 'Una',
+    region: 'Himachal Pradesh',
+    postalCode: '177203',
+    country: 'IN',
+    plusCode: 'M4G5+RG4',
+    latitude: null,
+    longitude: null,
+    businessHours: '',
+    email: '',
+    logoUrl: '',
+    googleMapsUrl: '',
+  },
+  contact: {
+    phone: '+919953936573',
+    phoneDisplay: '+91 99539 36573',
+    whatsappNumber: '919953936573',
+    whatsappEnabled: true,
+    whatsappGreeting: 'Hello Devi Darshan Taxi Service, I would like to enquire about a taxi booking.',
+  },
+  social: { facebook: '', instagram: '', youtube: '', x: '' },
+  home: {
+    heroHeading: 'Your Trusted Taxi Partner for Every Journey',
+    heroSubheading:
+      'Explore Amb, Una and the beautiful destinations of Himachal Pradesh with convenient taxi booking and personalised travel assistance.',
+    heroImage: '/images/hero-himachal.jpg',
+    heroImageAlt: 'Scenic Himachal Pradesh mountain highway with taxi',
+    introHeading: 'Local taxi assistance from Amb, Himachal Pradesh',
+    introText:
+      'Devi Darshan Taxi Service is a taxi and travel service based in Amb, in Una district of Himachal Pradesh. Send a booking request online, call, or message on WhatsApp, and the team will get back to you to discuss your journey.',
+    whyChoose: [],
+    howItWorks: [],
+  },
+  about: { heading: 'About Devi Darshan Taxi Service', body: '', serviceAreaText: '', image: '/images/about-valley.jpg', imageAlt: 'Mountain valley road in Himachal Pradesh' },
+  gallery: [],
+  seo: {},
+  siteUrl: '',
+};

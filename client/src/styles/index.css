@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces/index.css";
+@import "@fontsource-variable/figtree/index.css";
+@import "@fontsource/noto-serif-devanagari/devanagari-600.css";
+@import "@fontsource/noto-serif-devanagari/devanagari-700.css";
+
+@theme {
+  --font-display: "Fraunces Variable", "Noto Serif Devanagari", Georgia, serif;
+  --font-sans: "Figtree Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-deva: "Noto Serif Devanagari", serif;
+
+  --color-forest-50: #eff5f1;
+  --color-forest-100: #d9e8de;
+  --color-forest-200: #b3d0bf;
+  --color-forest-300: #86b199;
+  --color-forest-400: #55896d;
+  --color-forest-500: #386d52;
+  --color-forest-600: #2a5a43;
+  --color-forest-700: #1f4d3a;
+  --color-forest-800: #183d2e;
+  --color-forest-900: #112c21;
+  --color-cream: #f8f3e6;
+  --color-cream-50: #fcfaf3;
+  --color-sand: #e8dcc3;
+  --color-sand-dark: #d4c4a0;
+  --color-gold: #b8924a;
+  --color-gold-light: #d1b074;
+  --color-gold-dark: #8c6c2c;
+  --color-charcoal: #2a2a28;
+  --color-charcoal-soft: #55554f;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    @apply bg-cream-50 font-sans text-charcoal antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 { @apply font-display text-forest-800; letter-spacing: -0.01em; }
+  :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: var(--color-forest-200); }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .section { @apply py-16 sm:py-20 lg:py-24; }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-5 py-3 text-base font-semibold
+           transition duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary { @apply bg-forest-700 text-cream-50 shadow-sm hover:bg-forest-800 hover:shadow-md; }
+  .btn-gold { @apply bg-gold text-forest-900 shadow-sm hover:bg-gold-light; }
+  .btn-outline { @apply border border-forest-700 text-forest-700 hover:bg-forest-700 hover:text-cream-50; }
+  .btn-light { @apply border border-cream/70 text-cream hover:bg-cream hover:text-forest-800; }
+  .btn-whatsapp { @apply bg-[#1f7a4d] text-white hover:bg-[#186540]; }
+  .btn-sm { @apply min-h-10 px-4 py-2 text-sm; }
+  .btn-danger { @apply bg-red-700 text-white hover:bg-red-800; }
+
+  .eyebrow { @apply text-sm font-semibold uppercase tracking-[0.18em] text-gold-dark; }
+
+  .field { @apply block w-full rounded-md border border-sand-dark bg-white px-3.5 py-3 text-base text-charcoal
+           placeholder:text-charcoal-soft/60 focus:border-forest-600 focus:outline-none focus:ring-2 focus:ring-forest-600/25; }
+  .field-error { @apply border-red-600 focus:border-red-600 focus:ring-red-600/20; }
+  .label { @apply mb-1.5 block text-sm font-semibold text-forest-800; }
+  .error-text { @apply mt-1 text-sm text-red-700; }
+
+  .prose-plain p { @apply mb-4 leading-relaxed text-charcoal-soft last:mb-0; }
+}
+
+/* Admin tables: stack on small screens */
+@media (max-width: 767px) {
+  .stack-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .stack-table tr { display: block; border-bottom: 1px solid var(--color-sand); padding: 0.75rem 0; }
+  .stack-table td { display: flex; justify-content: space-between; gap: 1rem; padding: 0.25rem 0; text-align: right; }
+  .stack-table td::before { content: attr(data-label); font-weight: 600; color: var(--color-forest-800); text-align: left; }
+}

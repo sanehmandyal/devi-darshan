@@ -1,0 +1,35 @@
+import { lazy, Suspense } from 'react';
+import { Route, Routes } from 'react-router-dom';
+import PublicLayout from './layouts/PublicLayout';
+import Home from './pages/Home';
+import NotFound from './pages/NotFound';
+import { Loading } from './components/States';
+
+// Public pages other than Home and the whole admin area are code-split.
+const About = lazy(() => import('./pages/About'));
+const Services = lazy(() => import('./pages/Services'));
+const Pilgrimage = lazy(() => import('./pages/Pilgrimage'));
+const Destinations = lazy(() => import('./pages/Destinations'));
+const Booking = lazy(() => import('./pages/Booking'));
+const Contact = lazy(() => import('./pages/Contact'));
+const AdminRoot = lazy(() => import('./admin/AdminRoot'));
+
+export default function App() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <Routes>
+        <Route path="/admin/*" element={<AdminRoot />} />
+        <Route element={<PublicLayout />}>
+          <Route index element={<Home />} />
+          <Route path="about" element={<About />} />
+          <Route path="services" element={<Services />} />
+          <Route path="pilgrimage-tours" element={<Pilgrimage />} />
+          <Route path="destinations" element={<Destinations />} />
+          <Route path="book-taxi" element={<Booking />} />
+          <Route path="contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </Suspense>
+  );
+}

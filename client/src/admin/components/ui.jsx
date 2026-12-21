@@ -1,0 +1,139 @@
+import { useState } from 'react';
+import { Loader2, Upload, X } from 'lucide-react';
+import Modal from '../../components/Modal';
+import { Alert } from '../../components/States';
+import { adminApi } from '../adminApi';
+import { errorMessage } from '../../services/api';
+
+export const STATUS_STYLES = {
+  Pending: 'bg-amber-100 text-amber-900',
+  Confirmed: 'bg-blue-100 text-blue-900',
+  Completed: 'bg-green-100 text-green-900',
+  Cancelled: 'bg-red-100 text-red-900',
+  New: 'bg-amber-100 text-amber-900',
+  Read: 'bg-sky-100 text-sky-900',
+  Resolved: 'bg-green-100 text-green-900',
+};
+export const StatusBadge = ({ status }) => (
+  <span className={`inline-block rounded px-2.5 py-1 text-xs font-bold ${STATUS_STYLES[status] || 'bg-sand'}`}>{status}</span>
+);
+
+export function Field({ label, hint, children, htmlFor }) {
+  return (
+    <div>
+      <label htmlFor={htmlFor} className="label">{label}</label>
+      {children}
+      {hint && <p className="mt-1 text-xs text-charcoal-soft">{hint}</p>}
+    </div>
+  );
+}
+
+export const TextField = ({ label, value, onChange, hint, type = 'text', ...rest }) => {
+  const id = `f-${label.replace(/\W+/g, '-').toLowerCase()}`;
+  return (
+    <Field label={label} hint={hint} htmlFor={id}>
+      <input id={id} type={type} className="field" value={value ?? ''} onChange={(e) => onChange(type === 'number' ? e.target.value : e.target.value)} {...rest} />
+    </Field>
+  );
+};
+export const TextArea = ({ label, value, onChange, hint, rows = 4, ...rest }) => {
+  const id = `f-${label.replace(/\W+/g, '-').toLowerCase()}`;
+  return (
+    <Field label={label} hint={hint} htmlFor={id}>
+      <textarea id={id} rows={rows} className="field" value={value ?? ''} onChange={(e) => onChange(e.target.value)} {...rest} />
+    </Field>
+  );
+};
+export const SelectField = ({ label, value, onChange, options, hint }) => {
+  const id = `f-${label.replace(/\W+/g, '-').toLowerCase()}`;
+  return (
+    <Field label={label} hint={hint} htmlFor={id}>
+      <select id={id} className="field" value={value ?? ''} onChange={(e) => onChange(e.target.value)}>
+        {options.map((o) => <option key={o.value ?? o} value={o.value ?? o}>{o.label ?? o}</option>)}
+      </select>
+    </Field>
+  );
+};
+export const Checkbox = ({ label, checked, onChange, hint }) => (
+  <label className="flex cursor-pointer items-start gap-3 py-1">
+    <input type="checkbox" className="mt-1 h-5 w-5 accent-forest-700" checked={!!checked} onChange={(e) => onChange(e.target.checked)} />
+    <span><span className="font-semibold text-forest-800">{label}</span>{hint && <span className="block text-xs text-charcoal-soft">{hint}</span>}</span>
+  </label>
+);
+
+export function ConfirmDialog({ open, title = 'Are you sure?', message, confirmLabel = 'Delete', onConfirm, onCancel, busy }) {
+  return (
+    <Modal open={open} onClose={onCancel} title={title}>
+      <p className="text-charcoal-soft">{message}</p>
+      <div className="mt-6 flex justify-end gap-3">
+        <button type="button" className="btn btn-outline btn-sm" onClick={onCancel} disabled={busy}>Cancel</button>
+        <button type="button" className="btn btn-danger btn-sm" onClick={onConfirm} disabled={busy}>{busy ? 'Working...' : confirmLabel}</button>
+      </div>
+    </Modal>
+  );
+}
+
+export function Pagination({ pagination, onPage }) {
+  if (!pagination || pagination.pages <= 1) return null;
+  return (
+    <div className="mt-5 flex items-center justify-between gap-3 text-sm">
+      <span className="text-charcoal-soft">Page {pagination.page} of {pagination.pages} ({pagination.total} total)</span>
+      <div className="flex gap-2">
+        <button type="button" className="btn btn-outline btn-sm" disabled={pagination.page <= 1} onClick={() => onPage(pagination.page - 1)}>Previous</button>
+        <button type="button" className="btn btn-outline btn-sm" disabled={pagination.page >= pagination.pages} onClick={() => onPage(pagination.page + 1)}>Next</button>
+      </div>
+    </div>
+  );
+}
+
+// Upload to Cloudinary (if configured on the server) or paste an image URL.
+export function ImageInput({ label = 'Image', url, publicId, onChange, folder = 'site' }) {
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const upload = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setBusy(true); setErr('');
+    try {
+      const r = await adminApi.upload(file, folder);
+      onChange({ url: r.url, publicId: r.publicId });
+    } catch (ex) { setErr(errorMessage(ex)); } finally { setBusy(false); }
+  };
+  return (
+    <div>
+      <span className="label">{label}</span>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+        {url ? (
+          <div className="relative h-24 w-32 shrink-0 overflow-hidden rounded-md border border-sand-dark bg-sand">
+            <img src={url} alt="Preview" className="h-full w-full object-cover" />
+            <button type="button" aria-label="Remove image" onClick={() => onChange({ url: '', publicId: '' })} className="absolute right-1 top-1 rounded bg-charcoal/70 p-1 text-white"><X size={14} /></button>
+          </div>
+        ) : <div className="flex h-24 w-32 shrink-0 items-center justify-center rounded-md border border-dashed border-sand-dark text-xs text-charcoal-soft">No image</div>}
+        <div className="flex-1 space-y-2">
+          <label className="btn btn-outline btn-sm cursor-pointer">
+            {busy ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />} {busy ? 'Uploading...' : 'Upload image'}
+            <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="sr-only" onChange={upload} disabled={busy} />
+          </label>
+          <input className="field !py-2 text-sm" placeholder="...or paste an image URL (https://)" value={url || ''} onChange={(e) => onChange({ url: e.target.value, publicId: '' })} aria-label={`${label} URL`} />
+          {err && <p className="error-text" role="alert">{err}</p>}
+          <p className="text-xs text-charcoal-soft">Use only photographs you own or are licensed to use.</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export const PageTitle = ({ title, children, text }) => (
+  <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <div><h1 className="text-3xl font-semibold">{title}</h1>{text && <p className="mt-1 text-charcoal-soft">{text}</p>}</div>
+    <div className="flex flex-wrap gap-2">{children}</div>
+  </div>
+);
+
+export const Notice = ({ error, success }) => (
+  <>
+    {error && <Alert>{error}</Alert>}
+    {success && <Alert type="success">{success}</Alert>}
+  </>
+);
