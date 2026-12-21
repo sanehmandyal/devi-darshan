@@ -139,7 +139,7 @@ export default function MediaLibrary() {
             <label className="btn btn-primary btn-sm cursor-pointer">
               {uploading ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
               {uploading ? 'Uploading...' : 'Select images'}
-              <input type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif,image/svg+xml" className="sr-only" onChange={(e) => handleUpload(e.target.files)} disabled={uploading} />
+              <input type="file" multiple accept="image/*" className="sr-only" onChange={(e) => handleUpload(e.target.files)} disabled={uploading} />
             </label>
           </div>
         </div>

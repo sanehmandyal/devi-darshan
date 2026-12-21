@@ -9,16 +9,34 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     let cancel = false;
-    adminApi.me().then((d) => !cancel && setAdmin(d.admin)).catch(() => !cancel && setAdmin(null)).finally(() => !cancel && setChecking(false));
+    adminApi
+      .me()
+      .then((d) => {
+        if (!cancel) {
+          setAdmin(d.admin);
+          try { localStorage.setItem('ddt_admin', '1'); } catch { /* ignore */ }
+        }
+      })
+      .catch(() => {
+        if (!cancel) {
+          setAdmin(null);
+          try { localStorage.removeItem('ddt_admin'); } catch { /* ignore */ }
+        }
+      })
+      .finally(() => !cancel && setChecking(false));
     return () => { cancel = true; };
   }, []);
 
   const login = useCallback(async (email, password) => {
     const d = await adminApi.login(email, password);
     setAdmin(d.admin);
+    try { localStorage.setItem('ddt_admin', '1'); } catch { /* ignore */ }
   }, []);
   const logout = useCallback(async () => {
-    try { await adminApi.logout(); } finally { setAdmin(null); }
+    try { await adminApi.logout(); } finally {
+      setAdmin(null);
+      try { localStorage.removeItem('ddt_admin'); } catch { /* ignore */ }
+    }
   }, []);
 
   // Any 401 from the API while signed in means the session ended

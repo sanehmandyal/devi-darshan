@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { publicApi } from '../services/api';
+import { api, publicApi } from '../services/api';
 import { DEFAULT_SETTINGS } from '../data/defaults';
 import { FLEET } from '../data/fleet';
 
@@ -26,12 +26,18 @@ export function SiteProvider({ children }) {
     vehicles: FLEET,
     testimonials: [],
     pages: [],
+    isAdmin: false,
   });
 
   const refreshSite = useCallback(() => {
-    publicApi
-      .site()
-      .then((d) =>
+    let hasFlag = false;
+    try { hasFlag = localStorage.getItem('ddt_admin') === '1'; } catch { /* ignore */ }
+    const adminCheck = hasFlag
+      ? api.get('/admin/auth/me').then((r) => Boolean(r.data?.admin)).catch(() => false)
+      : Promise.resolve(false);
+
+    Promise.all([publicApi.site(), adminCheck])
+      .then(([d, isAdmin]) =>
         setState({
           loading: false,
           error: false,
@@ -42,6 +48,7 @@ export function SiteProvider({ children }) {
           vehicles: d.vehicles?.length ? d.vehicles : FLEET,
           testimonials: d.testimonials || [],
           pages: d.pages || [],
+          isAdmin,
         })
       )
       .catch(() => setState((s) => ({ ...s, loading: false, error: true })));

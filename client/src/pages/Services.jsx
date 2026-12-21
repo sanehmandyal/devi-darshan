@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Pencil, Plus } from 'lucide-react';
 import { getServiceIcon } from '../utils/icons';
 import { useSite } from '../context/SiteContext';
 import { usePublicSeo } from '../hooks/usePublicSeo';
@@ -8,16 +10,25 @@ import PageHero from '../components/PageHero';
 import ImageSlot from '../components/ImageSlot';
 import FleetSection from '../components/FleetSection';
 import Reveal from '../components/Reveal';
+import QuickServiceEditModal from '../components/QuickServiceEditModal';
 import { EmptyState, ErrorState, Loading } from '../components/States';
 import { CallButton } from '../components/ContactButtons';
 
 export default function Services() {
-  const { settings, services, loading, error } = useSite();
+  const { settings, services, loading, error, isAdmin, refreshSite } = useSite();
+  const [editingService, setEditingService] = useState(null);
   usePublicSeo('services', serviceSchemas(services, settings, siteOrigin(settings)));
   return (
     <>
       <PageHero title="Taxi services in Amb and Himachal Pradesh" text="Choose the kind of journey you need. Availability, vehicles and fares are confirmed with you when we get in touch." crumbs={[{ name: 'Services', path: '/services' }]} variant="road" />
       <div className="container-x">
+        {isAdmin && (
+          <div className="flex justify-end pt-8">
+            <button type="button" onClick={() => setEditingService({})} className="btn btn-primary btn-sm">
+              <Plus size={16} aria-hidden="true" /> Add Service
+            </button>
+          </div>
+        )}
         {loading ? <Loading /> : error && !services.length ? <ErrorState message="Services could not be loaded right now. Please call us to discuss your journey." /> : !services.length ? <EmptyState title="Services coming soon" text="Please call us to discuss your journey."><CallButton className="btn btn-primary" /></EmptyState> : (
           <div className="divide-y divide-sand-dark/60">
             {services.map((s, i) => {
@@ -39,6 +50,11 @@ export default function Services() {
                       <div className="mt-6 flex flex-wrap gap-3">
                         <Link to={to} className="btn btn-primary">Request this service</Link>
                         <CallButton />
+                        {isAdmin && (
+                          <button type="button" onClick={() => setEditingService(s)} className="btn btn-gold">
+                            <Pencil size={16} aria-hidden="true" /> Edit Service &amp; Image
+                          </button>
+                        )}
                       </div>
                     </Reveal>
                   </div>
@@ -49,6 +65,13 @@ export default function Services() {
         )}
       </div>
       <FleetSection bg="bg-cream" />
+      {editingService && (
+        <QuickServiceEditModal
+          service={editingService._id ? editingService : null}
+          onClose={() => setEditingService(null)}
+          onSaved={refreshSite}
+        />
+      )}
     </>
   );
 }

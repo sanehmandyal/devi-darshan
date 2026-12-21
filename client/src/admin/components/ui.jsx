@@ -143,8 +143,8 @@ export function ImageInput({ label = 'Image', url, publicId, onChange, folder = 
         <div className="flex-1 space-y-2">
           <div className="flex flex-wrap gap-2">
             <label className="btn btn-outline btn-sm cursor-pointer">
-              {busy ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />} {busy ? 'Uploading...' : 'Upload file'}
-              <input type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/svg+xml" className="sr-only" onChange={upload} disabled={busy} />
+              {busy ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />} {busy ? 'Uploading...' : 'Upload from device'}
+              <input type="file" accept="image/*" className="sr-only" onChange={upload} disabled={busy} />
             </label>
             <button type="button" className="btn btn-outline btn-sm" onClick={() => setPickerOpen(true)}>
               <FolderOpen size={16} /> Media Library

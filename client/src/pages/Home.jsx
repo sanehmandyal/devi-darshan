@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, MapPin, Phone, Check } from 'lucide-react';
+import { ArrowRight, MapPin, Phone, Check, Plus } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
 import { usePublicSeo } from '../hooks/usePublicSeo';
 import { serviceSchemas, faqSchema } from '../utils/schema';
@@ -10,6 +11,7 @@ import { BookButton, CallButton, WhatsAppButton } from '../components/ContactBut
 import SectionHeading from '../components/SectionHeading';
 import Reveal from '../components/Reveal';
 import ServiceCard from '../components/ServiceCard';
+import QuickServiceEditModal from '../components/QuickServiceEditModal';
 import FleetSection from '../components/FleetSection';
 import DestinationCard from '../components/DestinationCard';
 import FaqList from '../components/FaqList';
@@ -18,7 +20,8 @@ import { telHref, mapsSearchLink } from '../utils/contact';
 import ContactSection from '../components/ContactSection';
 
 export default function Home() {
-  const { settings, services, destinations, faqs, testimonials, loading, error } = useSite();
+  const { settings, services, destinations, faqs, testimonials, loading, error, isAdmin, refreshSite } = useSite();
+  const [editingService, setEditingService] = useState(null);
   const origin = siteOrigin(settings);
   usePublicSeo('home', [...serviceSchemas(services, settings, origin), faqSchema(faqs)]);
   const h = settings.home;
@@ -76,15 +79,29 @@ export default function Home() {
       {/* SERVICES */}
       <section className="section bg-cream" aria-labelledby="services-h">
         <div className="container-x">
-          <SectionHeading eyebrow="Our taxi services" title="Ways we can help you travel" text="Tell us what you need. Availability and details are confirmed with you directly." as="h2" />
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <SectionHeading eyebrow="Our taxi services" title="Ways we can help you travel" text="Tell us what you need. Availability and details are confirmed with you directly." as="h2" />
+            {isAdmin && (
+              <button type="button" onClick={() => setEditingService({})} className="btn btn-primary btn-sm mb-8">
+                <Plus size={16} aria-hidden="true" /> Add Service
+              </button>
+            )}
+          </div>
           {loading ? <Loading /> : services.length ? (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {services.slice(0, 6).map((s, i) => <Reveal key={s._id} delay={i * 0.04}><ServiceCard service={s} /></Reveal>)}
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {services.slice(0, 6).map((s, i) => <Reveal key={s._id} delay={i * 0.04}><ServiceCard service={s} onEdit={isAdmin ? setEditingService : undefined} /></Reveal>)}
             </div>
           ) : <EmptyState title={error ? 'Services could not be loaded' : 'Services coming soon'} text="Please call us to discuss your journey." />}
           <div className="mt-8"><Link to="/services" className="inline-flex items-center gap-2 font-semibold text-forest-700 underline-offset-4 hover:underline">View all services <ArrowRight size={18} aria-hidden="true" /></Link></div>
         </div>
       </section>
+      {editingService && (
+        <QuickServiceEditModal
+          service={editingService._id ? editingService : null}
+          onClose={() => setEditingService(null)}
+          onSaved={refreshSite}
+        />
+      )}
 
       {/* FLEET / CARS */}
       <FleetSection bg="bg-cream-50" />
