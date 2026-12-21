@@ -23,6 +23,24 @@ export function taxiServiceSchema(settings, origin) {
     areaServed: [
       { '@type': 'City', name: b.locality },
       { '@type': 'AdministrativeArea', name: `${b.district} district, ${b.region}` },
+      { '@type': 'State', name: b.region },
+    ],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: c.phone,
+      contactType: 'customer service',
+      areaServed: 'IN',
+      availableLanguage: ['English', 'Hindi'],
+    },
+    knowsAbout: [
+      'Taxi service in Amb Himachal Pradesh',
+      'Amb to Una taxi',
+      'Chintpurni Temple taxi',
+      'Jwala Ji Temple taxi',
+      'Baglamukhi Temple taxi',
+      'Naina Devi Temple taxi',
+      'Baba Balak Nath Temple taxi',
+      'Himachal Pradesh outstation taxi',
     ],
   };
   if (b.email) data.email = b.email;
@@ -73,6 +91,22 @@ export const serviceSchemas = (services, settings, origin) =>
       provider: { '@id': `${origin}/#business` },
       areaServed: { '@type': 'AdministrativeArea', name: `${settings.business.district} district, ${settings.business.region}` },
     }));
+
+export const webPageSchema = ({ title, description, url, origin }) => ({
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${url}#webpage`,
+  url,
+  name: title,
+  description,
+  inLanguage: 'en-IN',
+  isPartOf: { '@id': `${origin}/#website` },
+  about: { '@id': `${origin}/#business` },
+  speakable: {
+    '@type': 'SpeakableSpecification',
+    cssSelector: ['h1', '.eyebrow'],
+  },
+});
 
 export const faqSchema = (faqs) =>
   faqs.length

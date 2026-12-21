@@ -1,6 +1,7 @@
 import { Service } from '../models/Service.js';
 import { Destination } from '../models/Destination.js';
 import { FAQ } from '../models/FAQ.js';
+import { Vehicle } from '../models/Vehicle.js';
 import { getSettings } from '../models/WebsiteSettings.js';
 
 const starterServices = [
@@ -213,6 +214,65 @@ const starterGallery = [
   { url: '/images/dalhousie-khajjiar.jpg', publicId: '', alt: 'Khajjiar meadow near Dalhousie', credit: '' },
 ];
 
+const starterVehicles = [
+  {
+    name: 'Maruti Suzuki Dzire / Etios',
+    slug: 'sedan-dzire',
+    category: 'Sedan',
+    seats: '4 Passengers',
+    luggage: '2-3 Bags',
+    ac: 'AC & Heater',
+    idealFor: 'Local Amb-Una rides, airport transfers & couples',
+    description: 'Clean, fuel-efficient compact sedan ideal for smooth highway rides, local visits, and comfortable temple darshan trips for up to 4 guests.',
+    features: ['Comfortable rear seating', 'Experienced local hill driver', 'Clean & sanitized cabin'],
+    image: { url: '/images/sedan-dzire.jpg', publicId: '', alt: 'White sedan taxi parked at a scenic Himachal Pradesh mountain viewpoint' },
+    isActive: true,
+    order: 0,
+  },
+  {
+    name: 'Maruti Suzuki Ertiga',
+    slug: 'suv-ertiga',
+    category: 'Family MPV',
+    seats: '6-7 Passengers',
+    luggage: '4 Bags',
+    ac: 'Dual AC & Heater',
+    idealFor: 'Family temple tours & outstation hill trips',
+    description: 'Spacious 7-seater family MPV with generous legroom and smooth suspension, great for Shakti Peeth circuits and Himachal family holidays.',
+    features: ['Foldable rear luggage space', 'Rear AC vents', 'Smooth hill-climb comfort'],
+    image: { url: '/images/suv-ertiga.jpg', publicId: '', alt: 'White Maruti Suzuki Ertiga 7-seater taxi beside a Himachal Pradesh valley road' },
+    isActive: true,
+    order: 1,
+  },
+  {
+    name: 'Toyota Innova Crysta',
+    slug: 'innova-crysta',
+    category: 'Premium SUV',
+    seats: '6-7 Passengers',
+    luggage: '5 Bags',
+    ac: 'Climate Control AC',
+    idealFor: 'Long Himachal tours (Shimla, Manali, Dharamshala)',
+    description: 'Premium long-distance tourer built for mountain highways. Offers plush captain/bench seating, superior stability, and ample luggage room.',
+    features: ['Plush captain-seat comfort', 'Powerful mountain performance', 'Ample boot & roof carrier'],
+    image: { url: '/images/innova-crysta.jpg', publicId: '', alt: 'Pearl white Toyota Innova Crysta SUV at a Himalayan overlook' },
+    isActive: true,
+    order: 2,
+  },
+  {
+    name: 'Force Tempo Traveller',
+    slug: 'tempo-traveller',
+    category: 'Group Traveller',
+    seats: '12-17 Passengers',
+    luggage: '10+ Bags',
+    ac: 'Full AC Push-back Seats',
+    idealFor: 'Joint families, group yatras & corporate/wedding travel',
+    description: 'High-roof tourist coach with push-back reclining seats and wide windows so the whole group can travel together comfortably across Himachal.',
+    features: ['Push-back reclining seats', 'Large luggage bay', 'Music system & charging points'],
+    image: { url: '/images/tempo-traveller.jpg', publicId: '', alt: 'White Force Tempo Traveller tourist minibus on a Himachal mountain road' },
+    isActive: true,
+    order: 3,
+  },
+];
+
 /**
  * Seeds starter content safely without overwriting existing owner edits.
  */
@@ -236,6 +296,7 @@ export async function ensureStarterData() {
   }
 
   if ((await FAQ.countDocuments()) === 0) await FAQ.insertMany(starterFaqs);
+  if ((await Vehicle.countDocuments()) === 0) await Vehicle.insertMany(starterVehicles);
 
   const settings = await getSettings();
   let changed = false;

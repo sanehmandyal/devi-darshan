@@ -4,8 +4,18 @@ import { useSettingsDraft } from '../useSettingsDraft';
 import { ErrorState, Loading } from '../../components/States';
 import { ImageInput, Notice, PageTitle, TextArea, TextField } from '../components/ui';
 
-const TABS = ['Homepage', 'About Us', 'Gallery', 'SEO'];
-const SEO_PAGES = [['home', 'Home'], ['about', 'About'], ['services', 'Services'], ['pilgrimage', 'Pilgrimage Tours'], ['destinations', 'Destinations'], ['booking', 'Book a Taxi'], ['contact', 'Contact']];
+const TABS = ['Homepage', 'About Us', 'Gallery', 'Footer & Legal', 'SEO'];
+const SEO_PAGES = [
+  ['home', 'Home'],
+  ['about', 'About'],
+  ['services', 'Services'],
+  ['pilgrimage', 'Pilgrimage Tours'],
+  ['destinations', 'Destinations'],
+  ['booking', 'Book a Taxi'],
+  ['contact', 'Contact'],
+  ['privacy', 'Privacy Policy'],
+  ['terms', 'Terms & Conditions'],
+];
 
 function ListEditor({ label, items = [], onChange }) {
   const upd = (i, k, v) => onChange(items.map((it, idx) => (idx === i ? { ...it, [k]: v } : it)));
@@ -29,7 +39,7 @@ export default function Content() {
   const [tab, setTab] = useState(0);
   if (loadError) return <ErrorState message={loadError} onRetry={reload} />;
   if (!draft) return <Loading />;
-  const { home, about, gallery = [], seo = {} } = draft;
+  const { home, about, gallery = [], footer = {}, legal = {}, seo = {} } = draft;
   const SaveBtn = ({ groups, label }) => <button type="button" className="btn btn-primary" disabled={!!saving} onClick={() => save(groups, label)}>{saving === label ? 'Saving...' : `Save ${label}`}</button>;
 
   return (
@@ -49,6 +59,13 @@ export default function Content() {
             <TextField label="Hero photo description (alt text)" value={home.heroImageAlt} onChange={(v) => set('home', 'heroImageAlt', v)} />
             <TextField label="Introduction heading" value={home.introHeading} onChange={(v) => set('home', 'introHeading', v)} />
             <TextArea label="Introduction text" value={home.introText} onChange={(v) => set('home', 'introText', v)} />
+            <div className="grid gap-3 sm:grid-cols-2">
+              <TextField label="Primary CTA button text" value={home.ctaBookLabel} onChange={(v) => set('home', 'ctaBookLabel', v)} />
+              <TextField label="Call button text" value={home.ctaCallLabel} onChange={(v) => set('home', 'ctaCallLabel', v)} />
+            </div>
+            <TextField label="Fleet section eyebrow" value={home.fleetEyebrow} onChange={(v) => set('home', 'fleetEyebrow', v)} />
+            <TextField label="Fleet section heading" value={home.fleetHeading} onChange={(v) => set('home', 'fleetHeading', v)} />
+            <TextArea label="Fleet section subheading" rows={2} value={home.fleetSubheading} onChange={(v) => set('home', 'fleetSubheading', v)} />
             <ListEditor label="Why choose us" items={home.whyChoose} onChange={(v) => set('home', 'whyChoose', v)} />
             <ListEditor label="How booking works" items={home.howItWorks} onChange={(v) => set('home', 'howItWorks', v)} />
             <SaveBtn groups={['home']} label="Homepage" />
@@ -85,6 +102,15 @@ export default function Content() {
         )}
         {tab === 3 && (
           <>
+            <TextArea label="Footer tagline" rows={2} value={footer.tagline} onChange={(v) => set('footer', 'tagline', v)} />
+            <TextArea label="Footer booking disclaimer" rows={3} value={footer.disclaimer} onChange={(v) => set('footer', 'disclaimer', v)} />
+            <TextArea label="Privacy Policy text" rows={8} hint="Leave blank to use the built-in Privacy Policy. Separate paragraphs with a blank line." value={legal.privacyPolicy} onChange={(v) => set('legal', 'privacyPolicy', v)} />
+            <TextArea label="Terms and Conditions text" rows={8} hint="Leave blank to use the built-in Terms & Conditions. Separate paragraphs with a blank line." value={legal.termsAndConditions} onChange={(v) => set('legal', 'termsAndConditions', v)} />
+            <SaveBtn groups={['footer', 'legal']} label="Footer & Legal" />
+          </>
+        )}
+        {tab === 4 && (
+          <>
             <TextField label="Website address (for canonical URLs and sitemap)" hint="e.g. https://www.yourdomain.com (no trailing slash)" value={draft.siteUrl} onChange={(v) => set('siteUrl', null, v)} />
             {SEO_PAGES.map(([key, label]) => {
               const s = seo[key] || {};
@@ -94,6 +120,7 @@ export default function Content() {
                   <legend className="px-1 font-semibold text-forest-800">{label} page</legend>
                   <TextField label="Title tag" hint={`${(s.title || '').length}/70. Leave blank to use the built-in default.`} maxLength={70} value={s.title} onChange={(v) => upd('title', v)} />
                   <TextArea label="Meta description" rows={2} hint={`${(s.description || '').length}/170`} maxLength={170} value={s.description} onChange={(v) => upd('description', v)} />
+                  <TextField label="Keywords (optional, comma-separated)" maxLength={300} value={s.keywords} onChange={(v) => upd('keywords', v)} />
                   <TextField label="Social share image URL" value={s.ogImage} onChange={(v) => upd('ogImage', v)} />
                 </fieldset>
               );

@@ -103,6 +103,7 @@ export const settingsRules = [
   urlOrEmpty('siteUrl'),
   body('seo.*.title').optional().isLength({ max: 70 }).withMessage('SEO title max 70 characters'),
   body('seo.*.description').optional().isLength({ max: 170 }).withMessage('SEO description max 170 characters'),
+  body('seo.*.keywords').optional().isLength({ max: 300 }).withMessage('SEO keywords max 300 characters'),
 ];
 
 export const serviceRules = [
@@ -115,6 +116,12 @@ export const destinationRules = [
   body('name').optional().isString().trim().isLength({ min: 2, max: 100 }),
   body('shortDescription').optional().isString().trim().isLength({ min: 2, max: 280 }),
   body('category').optional().isIn(['Pilgrimage', 'Sightseeing', 'Nearby']),
+  body('image.url').optional({ values: 'falsy' }).custom((v) => /^(https?:\/\/|\/)[^\s]*$/i.test(v)).withMessage('Image must be an http(s) URL'),
+  body('order').optional().isInt({ min: 0, max: 9999 }).toInt(),
+];
+export const vehicleRules = [
+  body('name').optional().isString().trim().isLength({ min: 2, max: 100 }),
+  body('category').optional().isString().trim().isLength({ max: 50 }),
   body('image.url').optional({ values: 'falsy' }).custom((v) => /^(https?:\/\/|\/)[^\s]*$/i.test(v)).withMessage('Image must be an http(s) URL'),
   body('order').optional().isInt({ min: 0, max: 9999 }).toInt(),
 ];

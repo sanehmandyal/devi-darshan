@@ -17,7 +17,7 @@ export default function Footer() {
       <div className="container-x grid gap-10 md:grid-cols-2 lg:grid-cols-4">
         <div className="lg:col-span-1">
           <Logo business={b} light />
-          <p className="mt-4 text-sm leading-relaxed">A taxi and travel service based in {b.locality}, {b.district} district, {b.region}.</p>
+          <p className="mt-4 text-sm leading-relaxed">{settings.footer?.tagline || `A taxi and travel service based in ${b.locality}, ${b.district} district, ${b.region}.`}</p>
           {socials.length > 0 && (
             <div className="mt-4 flex gap-2">
               {socials.map(([k, label]) => (
@@ -45,14 +45,16 @@ export default function Footer() {
         </div>
         <div>
           <h2 className="font-sans text-sm font-semibold uppercase tracking-widest !text-gold-light">Good to know</h2>
-          <p className="mt-4 text-sm leading-relaxed">Online bookings are requests. A booking is confirmed only after our team contacts you. Fares and vehicle availability are discussed at that time.</p>
+          <p className="mt-4 text-sm leading-relaxed">{settings.footer?.disclaimer || 'Online bookings are requests. A booking is confirmed only after our team contacts you. Fares and vehicle availability are discussed at that time.'}</p>
         </div>
       </div>
       <div className="container-x mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-cream/15 pt-6 text-sm text-cream/60">
         <p>&copy; {new Date().getFullYear()} {b.name}. All rights reserved.</p>
-        <Link to="/admin/login" className="text-cream/70 underline-offset-4 transition hover:text-gold-light hover:underline">
-          Admin Portal
-        </Link>
+        <div className="flex flex-wrap items-center gap-5">
+          <Link to="/privacy-policy" className="text-cream/70 underline-offset-4 transition hover:text-gold-light hover:underline">Privacy Policy</Link>
+          <Link to="/terms-and-conditions" className="text-cream/70 underline-offset-4 transition hover:text-gold-light hover:underline">Terms &amp; Conditions</Link>
+          <Link to="/admin/login" className="text-cream/70 underline-offset-4 transition hover:text-gold-light hover:underline">Admin Portal</Link>
+        </div>
       </div>
     </footer>
   );

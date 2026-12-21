@@ -4,7 +4,7 @@ import { validate } from '../middleware/validate.js';
 import { loginLimiter, uploadLimiter } from '../middleware/rateLimiters.js';
 import { uploadImage } from '../middleware/upload.js';
 import {
-  loginRules, passwordRules, bookingUpdateRules, statusRules, settingsRules, serviceRules, destinationRules, faqRules,
+  loginRules, passwordRules, bookingUpdateRules, statusRules, settingsRules, serviceRules, destinationRules, faqRules, vehicleRules,
 } from '../validators/index.js';
 import * as auth from '../controllers/authController.js';
 import * as bookings from '../controllers/bookingController.js';
@@ -47,6 +47,7 @@ const mount = (path, ctrl, rules) => {
 mount('/services', content.servicesAdmin, serviceRules);
 mount('/destinations', content.destinationsAdmin, destinationRules);
 mount('/faqs', content.faqsAdmin, faqRules);
+mount('/vehicles', content.vehiclesAdmin, vehicleRules);
 
 router.get('/settings', content.getAdminSettings);
 router.put('/settings', settingsRules, validate, content.updateSettings);

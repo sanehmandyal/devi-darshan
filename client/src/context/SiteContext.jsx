@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { publicApi } from '../services/api';
 import { DEFAULT_SETTINGS } from '../data/defaults';
+import { FLEET } from '../data/fleet';
 
 const SiteContext = createContext(null);
 
@@ -15,13 +16,21 @@ function mergeSettings(remote) {
 }
 
 export function SiteProvider({ children }) {
-  const [state, setState] = useState({ loading: true, error: false, settings: DEFAULT_SETTINGS, services: [], destinations: [], faqs: [] });
+  const [state, setState] = useState({ loading: true, error: false, settings: DEFAULT_SETTINGS, services: [], destinations: [], faqs: [], vehicles: FLEET });
 
   useEffect(() => {
     let cancelled = false;
     publicApi
       .site()
-      .then((d) => !cancelled && setState({ loading: false, error: false, settings: mergeSettings(d.settings), services: d.services, destinations: d.destinations, faqs: d.faqs }))
+      .then((d) => !cancelled && setState({
+        loading: false,
+        error: false,
+        settings: mergeSettings(d.settings),
+        services: d.services || [],
+        destinations: d.destinations || [],
+        faqs: d.faqs || [],
+        vehicles: d.vehicles?.length ? d.vehicles : FLEET,
+      }))
       .catch(() => !cancelled && setState((s) => ({ ...s, loading: false, error: true })));
     return () => { cancelled = true; };
   }, []);

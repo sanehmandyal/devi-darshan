@@ -27,6 +27,7 @@ export function useSeo({ pageKey, jsonLd, noindex = false, title, description })
   const override = settings?.seo?.[pageKey] || {};
   const finalTitle = title || override.title || base?.title || SITE_NAME;
   const finalDesc = description || override.description || base?.description || '';
+  const finalKeywords = override.keywords || '';
   const path = base?.path ?? window.location.pathname;
   const url = `${origin}${path === '/' ? '/' : path}`;
   const ogImage = override.ogImage || settings?.home?.heroImage || '';
@@ -35,6 +36,9 @@ export function useSeo({ pageKey, jsonLd, noindex = false, title, description })
   useEffect(() => {
     document.title = finalTitle;
     setTag('meta[name="description"]', 'meta', { name: 'description', content: finalDesc });
+    const kwEl = document.head.querySelector('meta[name="keywords"]');
+    if (finalKeywords) setTag('meta[name="keywords"]', 'meta', { name: 'keywords', content: finalKeywords });
+    else kwEl?.remove();
     setTag('link[rel="canonical"]', 'link', { rel: 'canonical', href: url });
     setTag('meta[name="robots"]', 'meta', { name: 'robots', content: noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large' });
     setTag('meta[property="og:type"]', 'meta', { property: 'og:type', content: 'website' });
@@ -55,7 +59,7 @@ export function useSeo({ pageKey, jsonLd, noindex = false, title, description })
       og?.remove();
       tw?.remove();
     }
-  }, [finalTitle, finalDesc, url, noindex, ogImage]);
+  }, [finalTitle, finalDesc, finalKeywords, url, noindex, ogImage]);
 
   useEffect(() => {
     const id = 'ldjson-page';

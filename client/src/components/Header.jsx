@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, Phone } from 'lucide-react';
+import { Menu, X, Phone, MessageCircle } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
 import Logo from './Logo';
 import { BookButton, CallButton, WhatsAppButton } from './ContactButtons';
-import { telHref } from '../utils/contact';
+import { telHref, waLink } from '../utils/contact';
 
 export const NAV = [
   { to: '/', label: 'Home' },
@@ -51,7 +51,19 @@ export default function Header() {
           <a href={telHref(settings.contact.phone)} className={`flex items-center gap-2 px-2 text-sm font-semibold ${solid ? 'text-forest-800' : 'text-cream'}`}>
             <Phone size={16} aria-hidden="true" /> {settings.contact.phoneDisplay}
           </a>
-          <BookButton label="Book Taxi" className="btn btn-gold btn-sm" />
+          {settings.contact.whatsappEnabled && (
+            <a
+              href={waLink(settings)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+              className="btn btn-whatsapp btn-sm !px-3"
+              title="Message on WhatsApp"
+            >
+              <MessageCircle size={16} aria-hidden="true" /> <span className="hidden xl:inline">WhatsApp</span>
+            </a>
+          )}
+          <BookButton label={settings.home?.ctaBookLabel || 'Book Taxi'} className="btn btn-gold btn-sm" />
         </div>
 
         <button type="button" className={`rounded-md p-2.5 lg:hidden ${solid ? 'text-forest-800' : 'text-cream'}`} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((o) => !o)}>

@@ -12,6 +12,8 @@ const Pilgrimage = lazy(() => import('./pages/Pilgrimage'));
 const Destinations = lazy(() => import('./pages/Destinations'));
 const Booking = lazy(() => import('./pages/Booking'));
 const Contact = lazy(() => import('./pages/Contact'));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
+const Terms = lazy(() => import('./pages/Terms'));
 const AdminRoot = lazy(() => import('./admin/AdminRoot'));
 
 export default function App() {
@@ -27,6 +29,8 @@ export default function App() {
           <Route path="destinations" element={<Destinations />} />
           <Route path="book-taxi" element={<Booking />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="terms-and-conditions" element={<Terms />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

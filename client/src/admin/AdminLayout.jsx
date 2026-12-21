@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, CalendarCheck, MessageSquare, Car, MapPinned, HelpCircle, FileText, Settings, LogOut, Menu, X, ExternalLink } from 'lucide-react';
+import { LayoutDashboard, CalendarCheck, MessageSquare, Car, Truck, MapPinned, HelpCircle, FileText, Settings, LogOut, Menu, X, ExternalLink } from 'lucide-react';
 import { useAuth } from './AuthContext';
 import { useSeo } from '../hooks/useSeo';
 import { LogoMark } from '../components/Logo';
@@ -11,6 +11,7 @@ const LINKS = [
   { to: '/admin/bookings', label: 'Bookings', icon: CalendarCheck },
   { to: '/admin/enquiries', label: 'Enquiries', icon: MessageSquare },
   { to: '/admin/services', label: 'Services', icon: Car },
+  { to: '/admin/vehicles', label: 'Cars & Fleet', icon: Truck },
   { to: '/admin/destinations', label: 'Destinations', icon: MapPinned },
   { to: '/admin/faqs', label: 'FAQs', icon: HelpCircle },
   { to: '/admin/content', label: 'Website Content', icon: FileText },

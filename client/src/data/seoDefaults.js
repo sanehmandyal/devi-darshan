@@ -37,6 +37,16 @@ export const SEO_DEFAULTS = {
     title: 'Contact Devi Darshan Taxi Service | Amb, Himachal Pradesh',
     description: 'Call +91 99539 36573, message on WhatsApp or visit us at M4G5+RG4, Amb, Himachal Pradesh 177203. Devi Darshan Taxi Service.',
   },
+  privacy: {
+    path: '/privacy-policy',
+    title: 'Privacy Policy | Devi Darshan Taxi Service',
+    description: 'Privacy Policy for Devi Darshan Taxi Service in Amb, Una, Himachal Pradesh. Learn how we handle your booking request and enquiry details.',
+  },
+  terms: {
+    path: '/terms-and-conditions',
+    title: 'Terms and Conditions | Devi Darshan Taxi Service',
+    description: 'Terms and Conditions for taxi booking requests and enquiries with Devi Darshan Taxi Service, Amb, Una, Himachal Pradesh.',
+  },
 };
 
 export const PUBLIC_PATHS = Object.values(SEO_DEFAULTS).map((s) => s.path);

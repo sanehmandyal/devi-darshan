@@ -1,7 +1,12 @@
 import mongoose from 'mongoose';
 
 const seoSchema = new mongoose.Schema(
-  { title: { type: String, default: '', maxlength: 70 }, description: { type: String, default: '', maxlength: 170 }, ogImage: { type: String, default: '' } },
+  {
+    title: { type: String, default: '', maxlength: 70 },
+    description: { type: String, default: '', maxlength: 170 },
+    keywords: { type: String, default: '', maxlength: 300 },
+    ogImage: { type: String, default: '' },
+  },
   { _id: false }
 );
 
@@ -78,6 +83,14 @@ const settingsSchema = new mongoose.Schema(
           { title: 'Travel', text: 'Your taxi arrives at the agreed pickup time and place.' },
         ],
       },
+      ctaBookLabel: { type: String, default: 'Book a Taxi' },
+      ctaCallLabel: { type: String, default: 'Call Now' },
+      fleetEyebrow: { type: String, default: 'Our Cars & Fleet' },
+      fleetHeading: { type: String, default: 'Well-maintained vehicles for every group size' },
+      fleetSubheading: {
+        type: String,
+        default: 'From quick local rides in a sedan to family pilgrimage tours in an Innova Crysta or Tempo Traveller — choose what suits your journey.',
+      },
     },
     about: {
       heading: { type: String, default: 'About Devi Darshan Taxi Service' },
@@ -105,6 +118,19 @@ const settingsSchema = new mongoose.Schema(
       destinations: { type: seoSchema, default: () => ({}) },
       booking: { type: seoSchema, default: () => ({}) },
       contact: { type: seoSchema, default: () => ({}) },
+      privacy: { type: seoSchema, default: () => ({}) },
+      terms: { type: seoSchema, default: () => ({}) },
+    },
+    footer: {
+      tagline: { type: String, default: 'A taxi and travel service based in Amb, Una district, Himachal Pradesh.' },
+      disclaimer: {
+        type: String,
+        default: 'Online bookings are requests. A booking is confirmed only after our team contacts you. Fares and vehicle availability are discussed at that time.',
+      },
+    },
+    legal: {
+      privacyPolicy: { type: String, default: '' },
+      termsAndConditions: { type: String, default: '' },
     },
     siteUrl: { type: String, default: '' },
   },

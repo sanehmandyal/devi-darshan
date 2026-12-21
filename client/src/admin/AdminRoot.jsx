@@ -9,6 +9,7 @@ const Dashboard = lazy(() => import('./pages/Dashboard'));
 const Bookings = lazy(() => import('./pages/Bookings'));
 const Enquiries = lazy(() => import('./pages/Enquiries'));
 const ServicesAdmin = lazy(() => import('./pages/ManageServices'));
+const VehiclesAdmin = lazy(() => import('./pages/ManageVehicles'));
 const DestinationsAdmin = lazy(() => import('./pages/ManageDestinations'));
 const FaqsAdmin = lazy(() => import('./pages/ManageFaqs'));
 const Content = lazy(() => import('./pages/Content'));
@@ -25,6 +26,7 @@ export default function AdminRoot() {
             <Route path="bookings" element={<Bookings />} />
             <Route path="enquiries" element={<Enquiries />} />
             <Route path="services" element={<ServicesAdmin />} />
+            <Route path="vehicles" element={<VehiclesAdmin />} />
             <Route path="destinations" element={<DestinationsAdmin />} />
             <Route path="faqs" element={<FaqsAdmin />} />
             <Route path="content" element={<Content />} />
