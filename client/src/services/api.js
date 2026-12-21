@@ -14,7 +14,8 @@ export function errorMessage(err, fallback = 'Something went wrong. Please try a
 }
 
 export const publicApi = {
-  site: () => api.get('/public/site').then((r) => r.data),
+  site: () => api.get('/public/site', { params: { _t: Date.now() } }).then((r) => r.data),
+  page: (slug) => api.get(`/public/pages/${slug}`, { params: { _t: Date.now() } }).then((r) => r.data),
   createBooking: (data) => api.post('/bookings', data).then((r) => r.data),
   createEnquiry: (data) => api.post('/enquiries', data).then((r) => r.data),
 };

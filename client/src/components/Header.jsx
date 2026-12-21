@@ -16,11 +16,16 @@ export const NAV = [
 ];
 
 export default function Header() {
-  const { settings } = useSite();
+  const { settings, pages } = useSite();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
   const solid = scrolled || open;
+  const customNav = (pages || []).filter((p) => p.showInNav).map((p) => ({ to: `/p/${p.slug}`, label: p.navLabel || p.title }));
+  const baseNav = settings.navigation?.items?.length
+    ? settings.navigation.items.filter((n) => n.visible !== false).map((n) => ({ to: n.path, label: n.label }))
+    : NAV;
+  const navItems = [...baseNav, ...customNav];
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
@@ -44,7 +49,7 @@ export default function Header() {
         <Link to="/" aria-label={`${settings.business.name} home`}><Logo business={settings.business} light={!solid} /></Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
-          {NAV.map((n) => <NavLink key={n.to} to={n.to} end={n.to === '/'} className={linkCls}>{n.label}</NavLink>)}
+          {navItems.map((n) => <NavLink key={n.to} to={n.to} end={n.to === '/'} className={linkCls}>{n.label}</NavLink>)}
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
@@ -74,7 +79,7 @@ export default function Header() {
       {open && (
         <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[4.5rem] overflow-y-auto bg-cream-50 lg:hidden">
           <nav className="container-x flex flex-col py-4" aria-label="Mobile">
-            {NAV.map((n) => (
+            {navItems.map((n) => (
               <NavLink key={n.to} to={n.to} end={n.to === '/'} className={({ isActive }) => `border-b border-sand py-4 font-display text-2xl ${isActive ? 'text-forest-700' : 'text-charcoal'}`}>{n.label}</NavLink>
             ))}
           </nav>

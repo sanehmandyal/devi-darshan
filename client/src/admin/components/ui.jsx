@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Loader2, Upload, X } from 'lucide-react';
+import { FolderOpen, Loader2, Upload, X } from 'lucide-react';
 import Modal from '../../components/Modal';
 import { Alert } from '../../components/States';
 import { adminApi } from '../adminApi';
 import { errorMessage } from '../../services/api';
+import MediaPickerModal from './MediaPickerModal';
 
 export const STATUS_STYLES = {
   Pending: 'bg-amber-100 text-amber-900',
@@ -86,40 +87,75 @@ export function Pagination({ pagination, onPage }) {
   );
 }
 
-// Upload to Cloudinary (if configured on the server) or paste an image URL.
+// Upload to persistent Media Library (MongoDB or Cloudinary), drag-and-drop, pick from library, or paste URL.
 export function ImageInput({ label = 'Image', url, publicId, onChange, folder = 'site' }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
-  const upload = async (e) => {
-    const file = e.target.files?.[0];
-    e.target.value = '';
+  const [dragOver, setDragOver] = useState(false);
+  const [pickerOpen, setPickerOpen] = useState(false);
+
+  const uploadFile = async (file) => {
     if (!file) return;
-    setBusy(true); setErr('');
+    setBusy(true);
+    setErr('');
     try {
       const r = await adminApi.upload(file, folder);
-      onChange({ url: r.url, publicId: r.publicId });
-    } catch (ex) { setErr(errorMessage(ex)); } finally { setBusy(false); }
+      onChange({ url: r.url, publicId: r.publicId || '' });
+    } catch (ex) {
+      setErr(errorMessage(ex));
+    } finally {
+      setBusy(false);
+    }
   };
+
+  const upload = (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    uploadFile(file);
+  };
+
+  const onDrop = (e) => {
+    e.preventDefault();
+    setDragOver(false);
+    const file = e.dataTransfer?.files?.[0];
+    uploadFile(file);
+  };
+
   return (
     <div>
       <span className="label">{label}</span>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+      <div
+        onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+        onDragLeave={() => setDragOver(false)}
+        onDrop={onDrop}
+        className={`flex flex-col gap-3 rounded-xl border p-3 transition sm:flex-row sm:items-start ${dragOver ? 'border-forest-700 bg-forest-50/60' : 'border-sand-dark/60 bg-cream-50/40'}`}
+      >
         {url ? (
-          <div className="relative h-24 w-32 shrink-0 overflow-hidden rounded-md border border-sand-dark bg-sand">
+          <div className="relative h-24 w-32 shrink-0 overflow-hidden rounded-lg border border-sand-dark bg-sand">
             <img src={url} alt="Preview" className="h-full w-full object-cover" />
-            <button type="button" aria-label="Remove image" onClick={() => onChange({ url: '', publicId: '' })} className="absolute right-1 top-1 rounded bg-charcoal/70 p-1 text-white"><X size={14} /></button>
+            <button type="button" aria-label="Remove image" onClick={() => onChange({ url: '', publicId: '' })} className="absolute right-1 top-1 rounded bg-charcoal/75 p-1 text-white hover:bg-red-700"><X size={14} /></button>
           </div>
-        ) : <div className="flex h-24 w-32 shrink-0 items-center justify-center rounded-md border border-dashed border-sand-dark text-xs text-charcoal-soft">No image</div>}
+        ) : (
+          <div className="flex h-24 w-32 shrink-0 items-center justify-center rounded-lg border border-dashed border-sand-dark text-center text-xs text-charcoal-soft">
+            Drop image here
+          </div>
+        )}
         <div className="flex-1 space-y-2">
-          <label className="btn btn-outline btn-sm cursor-pointer">
-            {busy ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />} {busy ? 'Uploading...' : 'Upload image'}
-            <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="sr-only" onChange={upload} disabled={busy} />
-          </label>
-          <input className="field !py-2 text-sm" placeholder="...or paste an image URL (https://)" value={url || ''} onChange={(e) => onChange({ url: e.target.value, publicId: '' })} aria-label={`${label} URL`} />
+          <div className="flex flex-wrap gap-2">
+            <label className="btn btn-outline btn-sm cursor-pointer">
+              {busy ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />} {busy ? 'Uploading...' : 'Upload file'}
+              <input type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/svg+xml" className="sr-only" onChange={upload} disabled={busy} />
+            </label>
+            <button type="button" className="btn btn-outline btn-sm" onClick={() => setPickerOpen(true)}>
+              <FolderOpen size={16} /> Media Library
+            </button>
+          </div>
+          <input className="field !py-2 text-sm" placeholder="...or paste an image URL (https:// or /images/...)" value={url || ''} onChange={(e) => onChange({ url: e.target.value, publicId: '' })} aria-label={`${label} URL`} />
           {err && <p className="error-text" role="alert">{err}</p>}
-          <p className="text-xs text-charcoal-soft">Use only photographs you own or are licensed to use.</p>
+          <p className="text-xs text-charcoal-soft">Supports JPG, PNG, WebP, AVIF, SVG (max 5 MB). Drag &amp; drop or choose from Media Library.</p>
         </div>
       </div>
+      <MediaPickerModal open={pickerOpen} onClose={() => setPickerOpen(false)} folder={folder} onSelect={(sel) => onChange({ url: sel.url, publicId: sel.publicId || '' })} />
     </div>
   );
 }

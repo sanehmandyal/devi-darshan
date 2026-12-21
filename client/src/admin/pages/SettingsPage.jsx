@@ -4,7 +4,7 @@ import { useSettingsDraft } from '../useSettingsDraft';
 import { adminApi } from '../adminApi';
 import { errorMessage } from '../../services/api';
 import { ErrorState, Loading } from '../../components/States';
-import { Checkbox, Notice, PageTitle, TextField } from '../components/ui';
+import { Checkbox, ImageInput, Notice, PageTitle, TextField } from '../components/ui';
 
 const Card = ({ title, children, footer }) => (
   <section className="space-y-4 rounded-md border border-sand-dark/60 bg-white p-5">
@@ -42,7 +42,9 @@ export default function SettingsPage() {
             <TextField label="Business hours (optional)" value={b.businessHours} onChange={(v) => set('business', 'businessHours', v)} hint="Shown only if filled in. Leave blank until confirmed." />
             <TextField label="Business email (optional)" type="email" value={b.email} onChange={(v) => set('business', 'email', v)} />
             <TextField label="Google Maps link (optional)" value={b.googleMapsUrl} onChange={(v) => set('business', 'googleMapsUrl', v)} />
-            <TextField label="Logo URL (optional)" value={b.logoUrl} onChange={(v) => set('business', 'logoUrl', v)} />
+            <div className="sm:col-span-2">
+              <ImageInput label="Website Logo" url={b.logoUrl} onChange={(x) => set('business', 'logoUrl', x.url)} folder="site" />
+            </div>
           </div>
         </Card>
 

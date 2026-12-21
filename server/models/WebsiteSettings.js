@@ -127,6 +127,27 @@ const settingsSchema = new mongoose.Schema(
         type: String,
         default: 'Online bookings are requests. A booking is confirmed only after our team contacts you. Fares and vehicle availability are discussed at that time.',
       },
+      logoUrl: { type: String, default: '' },
+    },
+    banner: {
+      enabled: { type: Boolean, default: false },
+      text: { type: String, default: '' },
+      ctaLabel: { type: String, default: '' },
+      ctaLink: { type: String, default: '' },
+      image: { type: String, default: '' },
+    },
+    navigation: {
+      items: {
+        type: [{ label: String, path: String, visible: { type: Boolean, default: true }, _id: false }],
+        default: [
+          { label: 'Home', path: '/', visible: true },
+          { label: 'About', path: '/about', visible: true },
+          { label: 'Services', path: '/services', visible: true },
+          { label: 'Pilgrimage Tours', path: '/pilgrimage-tours', visible: true },
+          { label: 'Destinations', path: '/destinations', visible: true },
+          { label: 'Contact', path: '/contact', visible: true },
+        ],
+      },
     },
     legal: {
       privacyPolicy: { type: String, default: '' },

@@ -14,6 +14,7 @@ const Booking = lazy(() => import('./pages/Booking'));
 const Contact = lazy(() => import('./pages/Contact'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const Terms = lazy(() => import('./pages/Terms'));
+const CustomPage = lazy(() => import('./pages/CustomPage'));
 const AdminRoot = lazy(() => import('./admin/AdminRoot'));
 
 export default function App() {
@@ -31,6 +32,7 @@ export default function App() {
           <Route path="contact" element={<Contact />} />
           <Route path="privacy-policy" element={<PrivacyPolicy />} />
           <Route path="terms-and-conditions" element={<Terms />} />
+          <Route path="p/:slug" element={<CustomPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

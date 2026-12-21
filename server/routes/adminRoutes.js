@@ -2,16 +2,17 @@ import { Router } from 'express';
 import { protect, restrictTo, requireXhr } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import { loginLimiter, uploadLimiter } from '../middleware/rateLimiters.js';
-import { uploadImage } from '../middleware/upload.js';
+import { uploadImage, uploadImages } from '../middleware/upload.js';
 import {
-  loginRules, passwordRules, bookingUpdateRules, statusRules, settingsRules, serviceRules, destinationRules, faqRules, vehicleRules,
+  loginRules, passwordRules, bookingUpdateRules, statusRules, settingsRules, serviceRules, destinationRules, faqRules, vehicleRules, testimonialRules, pageRules, createAdminRules,
 } from '../validators/index.js';
 import * as auth from '../controllers/authController.js';
 import * as bookings from '../controllers/bookingController.js';
 import * as enquiries from '../controllers/enquiryController.js';
 import * as content from '../controllers/contentController.js';
+import * as pages from '../controllers/pageController.js';
 import { getDashboard } from '../controllers/dashboardController.js';
-import { uploadOne } from '../controllers/uploadController.js';
+import * as uploads from '../controllers/uploadController.js';
 
 const router = Router();
 router.use(requireXhr);
@@ -48,10 +49,27 @@ mount('/services', content.servicesAdmin, serviceRules);
 mount('/destinations', content.destinationsAdmin, destinationRules);
 mount('/faqs', content.faqsAdmin, faqRules);
 mount('/vehicles', content.vehiclesAdmin, vehicleRules);
+mount('/testimonials', content.testimonialsAdmin, testimonialRules);
+
+router.get('/pages', pages.listPages);
+router.post('/pages', pageRules, validate, pages.createPage);
+router.put('/pages/:id', pageRules, validate, pages.updatePage);
+router.delete('/pages/:id', pages.deletePage);
+
+router.get('/users', restrictTo('superadmin'), auth.listUsers);
+router.post('/users', restrictTo('superadmin'), createAdminRules, validate, auth.createUser);
+router.patch('/users/:id', restrictTo('superadmin'), auth.updateUser);
+router.delete('/users/:id', restrictTo('superadmin'), auth.deleteUser);
 
 router.get('/settings', content.getAdminSettings);
 router.put('/settings', settingsRules, validate, content.updateSettings);
 
-router.post('/uploads', uploadLimiter, (req, res, next) => uploadImage(req, res, (err) => (err ? next(err) : next())), uploadOne);
+router.post('/uploads', uploadLimiter, (req, res, next) => uploadImage(req, res, (err) => (err ? next(err) : next())), uploads.uploadOne);
+router.post('/uploads/multiple', uploadLimiter, (req, res, next) => uploadImages(req, res, (err) => (err ? next(err) : next())), uploads.uploadMany);
+
+router.get('/media', uploads.listMedia);
+router.patch('/media/:id', uploads.updateMedia);
+router.put('/media/:id', uploadLimiter, (req, res, next) => uploadImage(req, res, (err) => (err ? next(err) : next())), uploads.replaceMedia);
+router.delete('/media/:id', uploads.removeMedia);
 
 export default router;

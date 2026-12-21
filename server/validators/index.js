@@ -125,6 +125,28 @@ export const vehicleRules = [
   body('image.url').optional({ values: 'falsy' }).custom((v) => /^(https?:\/\/|\/)[^\s]*$/i.test(v)).withMessage('Image must be an http(s) URL'),
   body('order').optional().isInt({ min: 0, max: 9999 }).toInt(),
 ];
+export const testimonialRules = [
+  body('name').isString().trim().isLength({ min: 2, max: 80 }).withMessage('Customer name is required'),
+  body('quote').isString().trim().isLength({ min: 5, max: 600 }).withMessage('Quote must be 5 to 600 characters'),
+  body('image.url').optional({ values: 'falsy' }).custom((v) => /^(https?:\/\/|\/)[^\s]*$/i.test(v)).withMessage('Image must be an http(s) URL'),
+  body('order').optional().isInt({ min: 0, max: 9999 }).toInt(),
+];
+export const pageRules = [
+  body('title').isString().trim().isLength({ min: 2, max: 120 }).withMessage('Page title is required'),
+  body('status').optional().isIn(['draft', 'published']),
+];
+export const createAdminRules = [
+  body('name').isString().trim().isLength({ min: 2, max: 80 }).withMessage('Name is required'),
+  body('email').isString().trim().toLowerCase().isEmail().withMessage('Valid email is required'),
+  body('password')
+    .isString()
+    .isLength({ min: 10, max: 128 })
+    .withMessage('Password must be at least 10 characters')
+    .matches(/[A-Za-z]/)
+    .withMessage('Password must contain a letter')
+    .matches(/\d/)
+    .withMessage('Password must contain a number'),
+];
 export const faqRules = [
   body('question').optional().isString().trim().isLength({ min: 3, max: 250 }),
   body('answer').optional().isString().trim().isLength({ min: 2, max: 2000 }),

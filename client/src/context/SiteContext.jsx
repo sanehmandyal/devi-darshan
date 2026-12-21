@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { publicApi } from '../services/api';
 import { DEFAULT_SETTINGS } from '../data/defaults';
 import { FLEET } from '../data/fleet';
@@ -16,26 +16,53 @@ function mergeSettings(remote) {
 }
 
 export function SiteProvider({ children }) {
-  const [state, setState] = useState({ loading: true, error: false, settings: DEFAULT_SETTINGS, services: [], destinations: [], faqs: [], vehicles: FLEET });
+  const [state, setState] = useState({
+    loading: true,
+    error: false,
+    settings: DEFAULT_SETTINGS,
+    services: [],
+    destinations: [],
+    faqs: [],
+    vehicles: FLEET,
+    testimonials: [],
+    pages: [],
+  });
 
-  useEffect(() => {
-    let cancelled = false;
+  const refreshSite = useCallback(() => {
     publicApi
       .site()
-      .then((d) => !cancelled && setState({
-        loading: false,
-        error: false,
-        settings: mergeSettings(d.settings),
-        services: d.services || [],
-        destinations: d.destinations || [],
-        faqs: d.faqs || [],
-        vehicles: d.vehicles?.length ? d.vehicles : FLEET,
-      }))
-      .catch(() => !cancelled && setState((s) => ({ ...s, loading: false, error: true })));
-    return () => { cancelled = true; };
+      .then((d) =>
+        setState({
+          loading: false,
+          error: false,
+          settings: mergeSettings(d.settings),
+          services: d.services || [],
+          destinations: d.destinations || [],
+          faqs: d.faqs || [],
+          vehicles: d.vehicles?.length ? d.vehicles : FLEET,
+          testimonials: d.testimonials || [],
+          pages: d.pages || [],
+        })
+      )
+      .catch(() => setState((s) => ({ ...s, loading: false, error: true })));
   }, []);
 
-  const value = useMemo(() => state, [state]);
+  useEffect(() => {
+    refreshSite();
+    let bc;
+    try {
+      bc = new BroadcastChannel('site-updated');
+      bc.onmessage = () => refreshSite();
+    } catch { /* ignore */ }
+    const onFocus = () => refreshSite();
+    window.addEventListener('focus', onFocus);
+    return () => {
+      window.removeEventListener('focus', onFocus);
+      bc?.close();
+    };
+  }, [refreshSite]);
+
+  const value = useMemo(() => ({ ...state, refreshSite }), [state, refreshSite]);
   return <SiteContext.Provider value={value}>{children}</SiteContext.Provider>;
 }
 

@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 import { useSettingsDraft } from '../useSettingsDraft';
 import { ErrorState, Loading } from '../../components/States';
-import { ImageInput, Notice, PageTitle, TextArea, TextField } from '../components/ui';
+import { ImageInput, Notice, PageTitle, TextArea, TextField, Checkbox } from '../components/ui';
 
-const TABS = ['Homepage', 'About Us', 'Gallery', 'Footer & Legal', 'SEO'];
+const TABS = ['Homepage', 'About Us', 'Gallery', 'Banner & Nav', 'Footer & Legal', 'SEO'];
 const SEO_PAGES = [
   ['home', 'Home'],
   ['about', 'About'],
@@ -39,7 +39,7 @@ export default function Content() {
   const [tab, setTab] = useState(0);
   if (loadError) return <ErrorState message={loadError} onRetry={reload} />;
   if (!draft) return <Loading />;
-  const { home, about, gallery = [], footer = {}, legal = {}, seo = {} } = draft;
+  const { home, about, gallery = [], banner = {}, navigation = {}, footer = {}, legal = {}, seo = {} } = draft;
   const SaveBtn = ({ groups, label }) => <button type="button" className="btn btn-primary" disabled={!!saving} onClick={() => save(groups, label)}>{saving === label ? 'Saving...' : `Save ${label}`}</button>;
 
   return (
@@ -102,6 +102,27 @@ export default function Content() {
         )}
         {tab === 3 && (
           <>
+            <Checkbox label="Show announcement banner" checked={banner.enabled} onChange={(v) => set('banner', 'enabled', v)} />
+            <TextField label="Banner text" value={banner.text} onChange={(v) => set('banner', 'text', v)} />
+            <div className="grid gap-3 sm:grid-cols-2">
+              <TextField label="Banner CTA text" value={banner.ctaLabel} onChange={(v) => set('banner', 'ctaLabel', v)} />
+              <TextField label="Banner CTA link" value={banner.ctaLink} onChange={(v) => set('banner', 'ctaLink', v)} />
+            </div>
+            <fieldset className="space-y-3 pt-2">
+              <legend className="label">Header Navigation Links</legend>
+              {(navigation.items || []).map((it, i) => (
+                <div key={i} className="grid items-center gap-3 rounded-md border border-sand-dark/60 p-3 sm:grid-cols-[1fr_1fr_auto]">
+                  <TextField label="Label" value={it.label} onChange={(v) => set('navigation', 'items', navigation.items.map((x, idx) => (idx === i ? { ...x, label: v } : x)))} />
+                  <TextField label="Path" value={it.path} onChange={(v) => set('navigation', 'items', navigation.items.map((x, idx) => (idx === i ? { ...x, path: v } : x)))} />
+                  <Checkbox label="Show" checked={it.visible !== false} onChange={(v) => set('navigation', 'items', navigation.items.map((x, idx) => (idx === i ? { ...x, visible: v } : x)))} />
+                </div>
+              ))}
+            </fieldset>
+            <SaveBtn groups={['banner', 'navigation']} label="Banner & Nav" />
+          </>
+        )}
+        {tab === 4 && (
+          <>
             <TextArea label="Footer tagline" rows={2} value={footer.tagline} onChange={(v) => set('footer', 'tagline', v)} />
             <TextArea label="Footer booking disclaimer" rows={3} value={footer.disclaimer} onChange={(v) => set('footer', 'disclaimer', v)} />
             <TextArea label="Privacy Policy text" rows={8} hint="Leave blank to use the built-in Privacy Policy. Separate paragraphs with a blank line." value={legal.privacyPolicy} onChange={(v) => set('legal', 'privacyPolicy', v)} />
@@ -109,7 +130,7 @@ export default function Content() {
             <SaveBtn groups={['footer', 'legal']} label="Footer & Legal" />
           </>
         )}
-        {tab === 4 && (
+        {tab === 5 && (
           <>
             <TextField label="Website address (for canonical URLs and sitemap)" hint="e.g. https://www.yourdomain.com (no trailing slash)" value={draft.siteUrl} onChange={(v) => set('siteUrl', null, v)} />
             {SEO_PAGES.map(([key, label]) => {

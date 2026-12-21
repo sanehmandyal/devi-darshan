@@ -21,10 +21,28 @@ export const adminApi = {
   remove: (path, id) => unwrap(api.delete(`/admin/${path}/${id}`)),
   settings: () => unwrap(api.get('/admin/settings')),
   saveSettings: (data) => unwrap(api.put('/admin/settings', data)),
-  upload: (file, folder) => {
+  upload: (file, folder = 'site') => {
     const fd = new FormData();
     fd.append('folder', folder);
     fd.append('image', file);
     return unwrap(api.post('/admin/uploads', fd, { headers: { 'Content-Type': 'multipart/form-data' }, timeout: 60000 }));
   },
+  uploadMultiple: (files, folder = 'site') => {
+    const fd = new FormData();
+    fd.append('folder', folder);
+    for (const f of files) fd.append('images', f);
+    return unwrap(api.post('/admin/uploads/multiple', fd, { headers: { 'Content-Type': 'multipart/form-data' }, timeout: 120000 }));
+  },
+  mediaList: (params) => unwrap(api.get('/admin/media', { params })),
+  mediaUpdate: (id, data) => unwrap(api.patch(`/admin/media/${id}`, data)),
+  mediaReplace: (id, file) => {
+    const fd = new FormData();
+    fd.append('image', file);
+    return unwrap(api.put(`/admin/media/${id}`, fd, { headers: { 'Content-Type': 'multipart/form-data' }, timeout: 60000 }));
+  },
+  mediaDelete: (id) => unwrap(api.delete(`/admin/media/${id}`)),
+  users: () => unwrap(api.get('/admin/users')),
+  createUser: (data) => unwrap(api.post('/admin/users', data)),
+  updateUser: (id, data) => unwrap(api.patch(`/admin/users/${id}`, data)),
+  deleteUser: (id) => unwrap(api.delete(`/admin/users/${id}`)),
 };

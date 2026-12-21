@@ -18,7 +18,7 @@ import { telHref, mapsSearchLink } from '../utils/contact';
 import ContactSection from '../components/ContactSection';
 
 export default function Home() {
-  const { settings, services, destinations, faqs, loading, error } = useSite();
+  const { settings, services, destinations, faqs, testimonials, loading, error } = useSite();
   const origin = siteOrigin(settings);
   usePublicSeo('home', [...serviceSchemas(services, settings, origin), faqSchema(faqs)]);
   const h = settings.home;
@@ -138,6 +138,31 @@ export default function Home() {
               ))}
             </ol>
             <div className="mt-10"><BookButton className="btn btn-primary" label="Send a Booking Request" /></div>
+          </div>
+        </section>
+      )}
+
+      {/* VERIFIED TESTIMONIALS (shown only when admin adds real customer reviews) */}
+      {testimonials?.length > 0 && (
+        <section className="section bg-cream-50" aria-labelledby="test-h">
+          <div className="container-x">
+            <SectionHeading eyebrow="Customer stories" title="Words from our passengers" />
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {testimonials.map((t, i) => (
+                <Reveal key={t._id} delay={i * 0.05}>
+                  <blockquote className="bubble-card flex h-full flex-col p-6">
+                    <p className="flex-1 leading-relaxed text-charcoal-soft">&ldquo;{t.quote}&rdquo;</p>
+                    <footer className="mt-5 flex items-center gap-3 border-t border-sand pt-4">
+                      {t.image?.url && <img src={t.image.url} alt={t.image.alt || t.name} className="h-11 w-11 rounded-full object-cover" />}
+                      <div>
+                        <p className="font-semibold text-forest-900">{t.name}</p>
+                        {(t.route || t.location) && <p className="text-xs text-charcoal-soft">{[t.route, t.location].filter(Boolean).join(' · ')}</p>}
+                      </div>
+                    </footer>
+                  </blockquote>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </section>
       )}

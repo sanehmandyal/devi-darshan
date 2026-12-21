@@ -300,6 +300,10 @@ export async function ensureStarterData() {
 
   const settings = await getSettings();
   let changed = false;
+  if (!settings.business?.logoUrl) {
+    settings.business.logoUrl = '/images/logo.jpg';
+    changed = true;
+  }
   if (!settings.home?.heroImage) {
     settings.home.heroImage = '/images/hero-himachal.jpg';
     settings.home.heroImageAlt = 'Scenic Himachal Pradesh mountain highway with taxi';

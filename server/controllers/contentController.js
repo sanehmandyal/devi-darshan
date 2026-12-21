@@ -2,6 +2,8 @@ import { Service } from '../models/Service.js';
 import { Destination } from '../models/Destination.js';
 import { FAQ } from '../models/FAQ.js';
 import { Vehicle } from '../models/Vehicle.js';
+import { Testimonial } from '../models/Testimonial.js';
+import { Page } from '../models/Page.js';
 import { getSettings } from '../models/WebsiteSettings.js';
 import { AppError } from '../utils/AppError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
@@ -12,6 +14,7 @@ const SERVICE_FIELDS = ['title', 'shortDescription', 'description', 'icon', 'ima
 const DEST_FIELDS = ['name', 'category', 'shortDescription', 'description', 'location', 'mapQuery', 'image', 'isActive', 'order'];
 const FAQ_FIELDS = ['question', 'answer', 'isActive', 'order'];
 const VEHICLE_FIELDS = ['name', 'category', 'seats', 'luggage', 'ac', 'idealFor', 'description', 'features', 'image', 'isActive', 'order'];
+const TESTIMONIAL_FIELDS = ['name', 'location', 'route', 'quote', 'image', 'isActive', 'order'];
 
 const pick = (obj, keys) => Object.fromEntries(keys.filter((k) => obj[k] !== undefined).map((k) => [k, obj[k]]));
 
@@ -63,6 +66,7 @@ export const servicesAdmin = crud({ Model: Service, fields: SERVICE_FIELDS, name
 export const destinationsAdmin = crud({ Model: Destination, fields: DEST_FIELDS, nameField: 'name', hasSlug: true, hasImage: true, label: 'Destination' });
 export const faqsAdmin = crud({ Model: FAQ, fields: FAQ_FIELDS, nameField: 'question', hasSlug: false, hasImage: false, label: 'FAQ' });
 export const vehiclesAdmin = crud({ Model: Vehicle, fields: VEHICLE_FIELDS, nameField: 'name', hasSlug: true, hasImage: true, label: 'Vehicle' });
+export const testimonialsAdmin = crud({ Model: Testimonial, fields: TESTIMONIAL_FIELDS, nameField: 'name', hasSlug: false, hasImage: true, label: 'Testimonial' });
 
 // ---------- Public ----------
 export function publicSettings(s) {
@@ -75,19 +79,21 @@ export function publicSettings(s) {
 }
 
 export const getPublicSite = asyncHandler(async (_req, res) => {
-  const [settings, services, destinations, faqs, vehicles] = await Promise.all([
+  const [settings, services, destinations, faqs, vehicles, testimonials, pages] = await Promise.all([
     getSettings(),
     Service.find({ isActive: true }).sort({ order: 1, createdAt: 1 }).lean(),
     Destination.find({ isActive: true }).sort({ order: 1, createdAt: 1 }).lean(),
     FAQ.find({ isActive: true }).sort({ order: 1, createdAt: 1 }).lean(),
     Vehicle.find({ isActive: true }).sort({ order: 1, createdAt: 1 }).lean(),
+    Testimonial.find({ isActive: true }).sort({ order: 1, createdAt: 1 }).lean(),
+    Page.find({ status: 'published' }).select('title slug navLabel showInNav').sort({ createdAt: 1 }).lean(),
   ]);
-  res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
-  res.json({ success: true, settings: publicSettings(settings), services, destinations, faqs, vehicles });
+  res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.json({ success: true, settings: publicSettings(settings), services, destinations, faqs, vehicles, testimonials, pages });
 });
 
 // ---------- Settings (admin) ----------
-const SETTINGS_GROUPS = ['business', 'contact', 'notifications', 'social', 'home', 'about', 'gallery', 'seo', 'footer', 'legal', 'siteUrl'];
+const SETTINGS_GROUPS = ['business', 'contact', 'notifications', 'social', 'home', 'about', 'gallery', 'seo', 'footer', 'banner', 'navigation', 'legal', 'siteUrl'];
 
 export const getAdminSettings = asyncHandler(async (_req, res) => {
   res.json({ success: true, data: await getSettings() });
