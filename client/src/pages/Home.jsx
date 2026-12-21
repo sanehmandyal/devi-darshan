@@ -29,9 +29,11 @@ export default function Home() {
       <section className="relative isolate overflow-hidden bg-forest-800 pb-16 pt-28 sm:pt-36 lg:pb-24">
         <ImageSlot src={h.heroImage} alt={h.heroImageAlt || 'Himachal Pradesh mountain road'} variant="road" priority className="!absolute inset-0 -z-20" sizes="100vw" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-900/90 via-forest-900/65 to-forest-900/30" />
+        <div className="animate-float-slow pointer-events-none absolute -left-20 top-24 -z-10 h-72 w-72 rounded-full bg-gold/20 blur-3xl" aria-hidden="true" />
+        <div className="animate-float-slower pointer-events-none absolute -bottom-16 right-10 -z-10 h-80 w-80 rounded-full bg-forest-400/20 blur-3xl" aria-hidden="true" />
         <div className="container-x grid items-center gap-10 lg:grid-cols-[1.25fr_1fr]">
           <div>
-            <p lang="hi" className="font-deva text-lg font-semibold text-gold-light">{b.hindiName}</p>
+            <span lang="hi" className="inline-block rounded-full border border-gold/40 bg-forest-900/50 px-4 py-1.5 font-deva text-base font-semibold text-gold-light backdrop-blur-sm">{b.hindiName}</span>
             <h1 className="mt-3 max-w-2xl text-4xl font-semibold leading-[1.1] !text-cream sm:text-5xl lg:text-6xl">{h.heroHeading}</h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-cream/90">{h.heroSubheading}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -57,8 +59,15 @@ export default function Home() {
             </ul>
             <Link to="/about" className="mt-7 inline-flex items-center gap-2 font-semibold text-forest-700 underline-offset-4 hover:underline">Read more about us <ArrowRight size={18} aria-hidden="true" /></Link>
           </Reveal>
-          <Reveal delay={0.1}>
-            <ImageSlot src={settings.about.image} alt={settings.about.imageAlt || 'Mountain valley road in Himachal Pradesh'} variant="valley" className="aspect-[4/3] rounded-md shadow-lg shadow-forest-900/10" />
+          <Reveal delay={0.1} className="relative">
+            <ImageSlot src={settings.about.image} alt={settings.about.imageAlt || 'Mountain valley road in Himachal Pradesh'} variant="valley" className="aspect-[4/3] rounded-3xl shadow-xl shadow-forest-900/15" />
+            <div className="mt-4 flex items-center gap-4 rounded-2xl border border-sand-dark/60 bg-cream-50 p-3 shadow-md sm:absolute sm:-bottom-6 sm:-left-6 sm:mt-0 sm:max-w-xs">
+              <ImageSlot src={settings.gallery?.[0]?.url || '/images/taxi-fleet.jpg'} alt="Devi Darshan Taxi fleet" className="h-16 w-20 shrink-0 rounded-xl" />
+              <div>
+                <p className="text-sm font-semibold text-forest-800">Clean &amp; Comfortable Fleet</p>
+                <p className="text-xs text-charcoal-soft">Sedans &amp; SUVs for local and temple tours</p>
+              </div>
+            </div>
           </Reveal>
         </div>
       </section>
@@ -94,13 +103,14 @@ export default function Home() {
 
       {/* WHY CHOOSE US */}
       {h.whyChoose?.length > 0 && (
-        <section className="section bg-forest-800 text-cream" aria-labelledby="why-h">
+        <section className="relative isolate overflow-hidden bg-forest-800 py-16 text-cream sm:py-20 lg:py-24" aria-labelledby="why-h">
+          <div className="animate-float-slower pointer-events-none absolute -right-24 top-10 -z-10 h-72 w-72 rounded-full bg-gold/15 blur-3xl" aria-hidden="true" />
           <div className="container-x">
             <SectionHeading eyebrow="Why choose us" title="Simple, personal and local" light />
-            <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            <div className="grid gap-6 sm:grid-cols-2">
               {h.whyChoose.map((w, i) => (
-                <Reveal key={w.title} delay={i * 0.05} className="flex gap-4">
-                  <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold text-forest-900"><Check size={18} aria-hidden="true" /></span>
+                <Reveal key={w.title} delay={i * 0.05} className="flex gap-4 rounded-2xl border border-cream/10 bg-forest-900/40 p-5 backdrop-blur-sm transition hover:border-gold/40">
+                  <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold text-forest-900 shadow-md"><Check size={18} aria-hidden="true" /></span>
                   <div><h3 className="text-xl font-semibold !text-cream">{w.title}</h3><p className="mt-1.5 leading-relaxed text-cream/80">{w.text}</p></div>
                 </Reveal>
               ))}
@@ -114,11 +124,11 @@ export default function Home() {
         <section className="section" aria-labelledby="how-h">
           <div className="container-x">
             <SectionHeading eyebrow="How booking works" title="From request to journey" />
-            <ol className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
               {h.howItWorks.map((s, i) => (
-                <li key={s.title} className="relative border-t-2 border-gold pt-5">
-                  <span className="font-display text-4xl font-semibold text-gold-dark/70">{String(i + 1).padStart(2, '0')}</span>
-                  <h3 className="mt-2 text-xl font-semibold">{s.title}</h3>
+                <li key={s.title} className="bubble-card p-6">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-gold/25 to-forest-100 font-display text-xl font-semibold text-forest-800">{String(i + 1).padStart(2, '0')}</span>
+                  <h3 className="mt-4 text-xl font-semibold">{s.title}</h3>
                   <p className="mt-2 leading-relaxed text-charcoal-soft">{s.text}</p>
                 </li>
               ))}

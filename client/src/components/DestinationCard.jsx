@@ -6,11 +6,15 @@ import { mapsSearchLink } from '../utils/contact';
 export default function DestinationCard({ destination: d, onEnquire, compact = false }) {
   const bookTo = `/book-taxi?trip=${encodeURIComponent(d.category === 'Pilgrimage' ? 'Temple Tour' : 'Outstation')}&destination=${encodeURIComponent(d.slug)}`;
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-md border border-sand-dark/70 bg-white transition duration-200 hover:shadow-lg hover:shadow-forest-900/10">
-      <ImageSlot src={d.image?.url} alt={d.image?.alt || d.name} variant="temple" className="aspect-[4/3]" imgClassName="transition duration-500 group-hover:scale-105" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" />
+    <article className="bubble-card group flex h-full flex-col overflow-hidden">
+      <div className="relative">
+        <ImageSlot src={d.image?.url} alt={d.image?.alt || d.name} variant="temple" className="aspect-[4/3]" imgClassName="transition duration-500 group-hover:scale-105" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" />
+        <span className="absolute left-3 top-3 rounded-full bg-cream-50/90 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-forest-800 shadow-sm backdrop-blur-sm">
+          {d.category}
+        </span>
+      </div>
       <div className="flex flex-1 flex-col p-5">
-        <p className="eyebrow !text-xs">{d.category}</p>
-        <h3 className="mt-1 text-xl font-semibold">{d.name}</h3>
+        <h3 className="text-xl font-semibold">{d.name}</h3>
         {d.location && (
           <p className="mt-1.5 flex items-start gap-1.5 text-sm text-charcoal-soft"><MapPin size={16} className="mt-0.5 shrink-0" aria-hidden="true" />{d.location}</p>
         )}

@@ -14,8 +14,9 @@ export default function QuickBookingForm() {
   };
   const cls = (n) => `field ${errors[n] ? 'field-error' : ''}`;
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate aria-label="Quick booking" className="rounded-lg border border-white/40 bg-cream-50/95 p-5 shadow-xl backdrop-blur sm:p-6">
-      <h2 className="text-2xl font-semibold">Quick booking request</h2>
+    <form onSubmit={handleSubmit(onSubmit)} noValidate aria-label="Quick booking" className="rounded-3xl border border-white/50 bg-cream-50/95 p-6 shadow-2xl backdrop-blur-md sm:p-7">
+      <span className="inline-block rounded-full bg-gold/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-dark">Instant Request</span>
+      <h2 className="mt-2 text-2xl font-semibold">Quick booking request</h2>
       <p className="mt-1 text-sm text-charcoal-soft">Start here, then add your details on the next step.</p>
       <div className="mt-4 space-y-3">
         <div>

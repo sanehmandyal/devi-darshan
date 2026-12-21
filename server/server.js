@@ -1,10 +1,12 @@
 import { env } from './config/env.js';
 import { connectDB } from './config/db.js';
 import { createApp } from './app.js';
+import { ensureStarterData } from './services/seedService.js';
 import mongoose from 'mongoose';
 
 async function start() {
   await connectDB();
+  await ensureStarterData();
   const app = createApp();
   const server = app.listen(env.port, () => console.info(`API listening on port ${env.port} (${env.nodeEnv})`));
 

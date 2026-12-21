@@ -47,26 +47,42 @@
   .section { @apply py-16 sm:py-20 lg:py-24; }
 
   .btn {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-5 py-3 text-base font-semibold
-           transition duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold
+           transition-all duration-300 ease-out hover:-translate-y-0.5 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0;
   }
-  .btn-primary { @apply bg-forest-700 text-cream-50 shadow-sm hover:bg-forest-800 hover:shadow-md; }
-  .btn-gold { @apply bg-gold text-forest-900 shadow-sm hover:bg-gold-light; }
-  .btn-outline { @apply border border-forest-700 text-forest-700 hover:bg-forest-700 hover:text-cream-50; }
-  .btn-light { @apply border border-cream/70 text-cream hover:bg-cream hover:text-forest-800; }
-  .btn-whatsapp { @apply bg-[#1f7a4d] text-white hover:bg-[#186540]; }
+  .btn-primary { @apply bg-forest-700 text-cream-50 shadow-md shadow-forest-900/15 hover:bg-forest-800 hover:shadow-lg; }
+  .btn-gold { @apply bg-gold text-forest-900 shadow-md shadow-gold-dark/20 hover:bg-gold-light hover:shadow-lg; }
+  .btn-outline { @apply border-2 border-forest-700 text-forest-700 hover:bg-forest-700 hover:text-cream-50; }
+  .btn-light { @apply border border-cream/70 bg-white/10 text-cream backdrop-blur-sm hover:bg-cream hover:text-forest-800; }
+  .btn-whatsapp { @apply bg-[#1f7a4d] text-white shadow-md shadow-[#1f7a4d]/20 hover:bg-[#186540] hover:shadow-lg; }
   .btn-sm { @apply min-h-10 px-4 py-2 text-sm; }
   .btn-danger { @apply bg-red-700 text-white hover:bg-red-800; }
 
   .eyebrow { @apply text-sm font-semibold uppercase tracking-[0.18em] text-gold-dark; }
 
-  .field { @apply block w-full rounded-md border border-sand-dark bg-white px-3.5 py-3 text-base text-charcoal
-           placeholder:text-charcoal-soft/60 focus:border-forest-600 focus:outline-none focus:ring-2 focus:ring-forest-600/25; }
+  .bubble-card {
+    @apply rounded-2xl border border-sand-dark/60 bg-white shadow-sm transition-all duration-300 ease-out
+           hover:-translate-y-1.5 hover:border-gold/80 hover:shadow-xl hover:shadow-forest-900/10;
+  }
+
+  .field { @apply block w-full rounded-xl border border-sand-dark bg-white px-3.5 py-3 text-base text-charcoal
+           transition placeholder:text-charcoal-soft/60 focus:border-forest-600 focus:outline-none focus:ring-2 focus:ring-forest-600/25; }
   .field-error { @apply border-red-600 focus:border-red-600 focus:ring-red-600/20; }
   .label { @apply mb-1.5 block text-sm font-semibold text-forest-800; }
   .error-text { @apply mt-1 text-sm text-red-700; }
 
   .prose-plain p { @apply mb-4 leading-relaxed text-charcoal-soft last:mb-0; }
+}
+
+/* Bubbly floating orbs */
+@keyframes float-bubble {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-16px) scale(1.04); }
+}
+.animate-float-slow { animation: float-bubble 7s ease-in-out infinite; }
+.animate-float-slower { animation: float-bubble 10s ease-in-out infinite reverse; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow, .animate-float-slower { animation: none; }
 }
 
 /* Admin tables: stack on small screens */
