@@ -53,7 +53,6 @@ export default function Footer() {
         <div className="flex flex-wrap items-center gap-5">
           <Link to="/privacy-policy" className="text-cream/70 underline-offset-4 transition hover:text-gold-light hover:underline">Privacy Policy</Link>
           <Link to="/terms-and-conditions" className="text-cream/70 underline-offset-4 transition hover:text-gold-light hover:underline">Terms &amp; Conditions</Link>
-          <Link to="/admin/login" className="text-cream/70 underline-offset-4 transition hover:text-gold-light hover:underline">Admin Portal</Link>
         </div>
       </div>
     </footer>
