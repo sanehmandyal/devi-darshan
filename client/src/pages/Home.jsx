@@ -10,6 +10,7 @@ import { BookButton, CallButton, WhatsAppButton } from '../components/ContactBut
 import SectionHeading from '../components/SectionHeading';
 import Reveal from '../components/Reveal';
 import ServiceCard from '../components/ServiceCard';
+import FleetSection from '../components/FleetSection';
 import DestinationCard from '../components/DestinationCard';
 import FaqList from '../components/FaqList';
 import { EmptyState, Loading } from '../components/States';
@@ -85,13 +86,16 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FLEET / CARS */}
+      <FleetSection bg="bg-cream-50" />
+
       {/* DESTINATIONS */}
-      <section className="section" aria-labelledby="dest-h">
+      <section className="section bg-cream" aria-labelledby="dest-h">
         <div className="container-x">
           <SectionHeading eyebrow="Popular destinations" title="Temples and places across Himachal Pradesh" text="Planning a darshan or a mountain trip? Ask us about travel to these destinations." />
           {destinations.length ? (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {destinations.slice(0, 3).map((d, i) => <Reveal key={d._id} delay={i * 0.05}><DestinationCard destination={d} compact /></Reveal>)}
+              {destinations.slice(0, 6).map((d, i) => <Reveal key={d._id} delay={(i % 3) * 0.05}><DestinationCard destination={d} compact /></Reveal>)}
             </div>
           ) : !loading && <EmptyState title="Destinations coming soon" />}
           <div className="mt-8 flex flex-wrap gap-5">

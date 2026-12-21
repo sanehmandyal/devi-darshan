@@ -6,6 +6,7 @@ import { serviceSchemas } from '../utils/schema';
 import { siteOrigin } from '../hooks/useSeo';
 import PageHero from '../components/PageHero';
 import ImageSlot from '../components/ImageSlot';
+import FleetSection from '../components/FleetSection';
 import Reveal from '../components/Reveal';
 import { EmptyState, ErrorState, Loading } from '../components/States';
 import { CallButton } from '../components/ContactButtons';
@@ -47,6 +48,7 @@ export default function Services() {
           </div>
         )}
       </div>
+      <FleetSection bg="bg-cream" />
     </>
   );
 }

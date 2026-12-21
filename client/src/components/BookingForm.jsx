@@ -29,7 +29,7 @@ export default function BookingForm() {
     defaultValues: {
       fullName: '', mobile: '', pickupLocation: params.get('pickup') || '', dropLocation: params.get('drop') || '',
       journeyDate: params.get('date') || '', journeyTime: '', tripType: TRIP_TYPES.includes(params.get('trip')) ? params.get('trip') : '',
-      passengers: 1, vehiclePreference: '', additionalRequirements: '', destinationId: '',
+      passengers: 1, vehiclePreference: params.get('vehicle') || '', additionalRequirements: '', destinationId: '',
     },
   });
 
