@@ -4,6 +4,7 @@ import { AppError } from '../utils/AppError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { qInt, qStr } from '../utils/query.js';
 import { notifyNewEnquiry } from '../services/emailService.js';
+import { notifyEnquiryWhatsApp } from '../services/whatsappService.js';
 
 export const createEnquiry = asyncHandler(async (req, res) => {
   const b = req.body;
@@ -13,6 +14,7 @@ export const createEnquiry = asyncHandler(async (req, res) => {
     name: b.name, mobile: b.mobile, email: b.email || '', subject: b.subject || '', message: b.message, destination,
   });
   notifyNewEnquiry(enquiry).catch(() => {});
+  notifyEnquiryWhatsApp(enquiry).catch(() => {});
   res.status(201).json({ success: true, message: 'Thank you. Your enquiry has been received and we will get back to you.' });
 });
 

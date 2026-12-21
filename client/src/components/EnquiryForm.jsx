@@ -1,13 +1,17 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Loader2, CheckCircle2 } from 'lucide-react';
+import { Loader2, CheckCircle2, MessageCircle } from 'lucide-react';
 import { publicApi, errorMessage } from '../services/api';
+import { useSite } from '../context/SiteContext';
 import { Alert } from './States';
 import { MOBILE_RULE, normalizeMobile } from '../utils/format';
+import { waLink } from '../utils/contact';
 
 export default function EnquiryForm({ destination, onDone, defaultMessage = '' }) {
+  const { settings } = useSite();
   const [serverError, setServerError] = useState('');
   const [success, setSuccess] = useState('');
+  const [lastPayload, setLastPayload] = useState(null);
   const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm({
     defaultValues: { name: '', mobile: '', email: '', message: destination ? `I would like to enquire about a taxi to ${destination.name}.` : defaultMessage },
   });
@@ -20,6 +24,7 @@ export default function EnquiryForm({ destination, onDone, defaultMessage = '' }
       if (destination?._id) payload.destinationId = destination._id;
       if (!payload.email) delete payload.email;
       const res = await publicApi.createEnquiry(payload);
+      setLastPayload(payload);
       setSuccess(res.message);
       reset();
       onDone?.();
@@ -29,11 +34,21 @@ export default function EnquiryForm({ destination, onDone, defaultMessage = '' }
   };
 
   if (success) {
+    const waText = lastPayload
+      ? `Hello ${settings.business.name},\nName: ${lastPayload.name}\nMobile: ${lastPayload.mobile}\nEnquiry: ${lastPayload.message}`
+      : undefined;
     return (
       <div role="status" className="rounded-md border border-forest-200 bg-forest-50 p-6 text-center">
         <CheckCircle2 className="mx-auto text-forest-600" size={36} aria-hidden="true" />
         <p className="mt-3 font-semibold text-forest-800">{success}</p>
-        <button type="button" onClick={() => setSuccess('')} className="btn btn-outline btn-sm mt-4">Send another message</button>
+        <div className="mt-4 flex flex-wrap justify-center gap-3">
+          {settings.contact?.whatsappEnabled && (
+            <a href={waLink(settings, waText)} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp btn-sm">
+              <MessageCircle size={16} aria-hidden="true" /> Send on WhatsApp
+            </a>
+          )}
+          <button type="button" onClick={() => setSuccess('')} className="btn btn-outline btn-sm">Send another message</button>
+        </div>
       </div>
     );
   }

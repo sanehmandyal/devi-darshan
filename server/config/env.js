@@ -38,4 +38,10 @@ export const env = {
     apiKey: process.env.CLOUDINARY_API_KEY,
     apiSecret: process.env.CLOUDINARY_API_SECRET,
   },
+  whatsapp: {
+    token: process.env.WHATSAPP_TOKEN,
+    phoneNumberId: process.env.WHATSAPP_PHONE_NUMBER_ID,
+    adminTo: process.env.WHATSAPP_ADMIN_TO,
+    apiVersion: process.env.WHATSAPP_API_VERSION || 'v21.0',
+  },
 };

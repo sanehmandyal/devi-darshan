@@ -5,6 +5,7 @@ import { asyncHandler } from '../utils/asyncHandler.js';
 import { escapeRegex, qInt, qStr } from '../utils/query.js';
 import { toCsv } from '../utils/csv.js';
 import { notifyNewBooking } from '../services/emailService.js';
+import { notifyBookingWhatsApp } from '../services/whatsappService.js';
 
 const EDITABLE = [
   'fullName', 'mobile', 'pickupLocation', 'dropLocation', 'journeyDate', 'journeyTime',
@@ -34,8 +35,9 @@ export const createBooking = asyncHandler(async (req, res) => {
     statusHistory: [{ status: 'Pending' }],
   });
 
-  // Fire-and-forget: a mail failure must never fail the booking request.
+  // Fire-and-forget: notification failures must never fail the booking request.
   notifyNewBooking(booking).catch(() => {});
+  notifyBookingWhatsApp(booking).catch(() => {});
 
   res.status(201).json({
     success: true,

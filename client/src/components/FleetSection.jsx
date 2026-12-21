@@ -18,23 +18,27 @@ export default function FleetSection({ bg = 'bg-cream' }) {
           text={h.fleetSubheading || 'From quick local rides in a sedan to family pilgrimage tours in an Innova Crysta or Tempo Traveller — choose what suits your journey.'}
         />
         <div className="grid gap-6 md:grid-cols-2">
-          {vehicles.map((car, i) => (
-            <Reveal key={car._id || car.id} delay={i * 0.05}>
-              <article className="bubble-card group flex h-full flex-col overflow-hidden">
-                <div className="relative">
-                  <ImageSlot
-                    src={car.image?.url || car.image}
-                    alt={car.image?.alt || car.alt || car.name}
-                    className="aspect-[16/10]"
-                    imgClassName="transition duration-500 group-hover:scale-105"
-                    sizes="(min-width:768px) 50vw, 100vw"
-                  />
-                  <span className="absolute left-3 top-3 rounded-full bg-cream-50/95 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-forest-800 shadow-sm backdrop-blur-sm">
-                    {car.category}
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="text-2xl font-semibold text-forest-900">{car.name}</h3>
+          {vehicles.map((car, i) => {
+            const detailUrl = `/cars/${car.slug || car.id || car._id}`;
+            return (
+              <Reveal key={car._id || car.id} delay={i * 0.05}>
+                <article className="bubble-card group flex h-full flex-col overflow-hidden">
+                  <Link to={detailUrl} className="relative block">
+                    <ImageSlot
+                      src={car.image?.url || car.image}
+                      alt={car.image?.alt || car.alt || car.name}
+                      className="aspect-[16/10]"
+                      imgClassName="transition duration-500 group-hover:scale-105"
+                      sizes="(min-width:768px) 50vw, 100vw"
+                    />
+                    <span className="absolute left-3 top-3 rounded-full bg-cream-50/95 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-forest-800 shadow-sm backdrop-blur-sm">
+                      {car.category}
+                    </span>
+                  </Link>
+                  <div className="flex flex-1 flex-col p-6">
+                    <Link to={detailUrl} className="hover:underline">
+                      <h3 className="text-2xl font-semibold text-forest-900">{car.name}</h3>
+                    </Link>
                   {car.idealFor && <p className="mt-1 text-sm font-medium text-gold-dark">{car.idealFor}</p>}
 
                   <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold text-forest-800">
@@ -67,18 +71,22 @@ export default function FleetSection({ bg = 'bg-cream' }) {
                     </ul>
                   )}
 
-                  <div className="mt-6 pt-2">
+                  <div className="mt-6 flex flex-wrap gap-2 pt-2">
                     <Link
                       to={`/book-taxi?vehicle=${encodeURIComponent(car.name)}`}
-                      className="btn btn-primary btn-sm w-full sm:w-auto"
+                      className="btn btn-primary btn-sm"
                     >
                       <CalendarCheck size={16} aria-hidden="true" /> Book {car.category}
+                    </Link>
+                    <Link to={detailUrl} className="btn btn-outline btn-sm">
+                      View Details
                     </Link>
                   </div>
                 </div>
               </article>
             </Reveal>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

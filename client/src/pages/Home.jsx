@@ -168,6 +168,11 @@ export default function Home() {
               {testimonials.map((t, i) => (
                 <Reveal key={t._id} delay={i * 0.05}>
                   <blockquote className="bubble-card flex h-full flex-col p-6">
+                    {t.rating >= 1 && (
+                      <p className="mb-2 text-sm text-gold-dark" aria-label={`${t.rating} out of 5 stars`}>
+                        {'★'.repeat(Math.min(5, Math.round(t.rating)))}
+                      </p>
+                    )}
                     <p className="flex-1 leading-relaxed text-charcoal-soft">&ldquo;{t.quote}&rdquo;</p>
                     <footer className="mt-5 flex items-center gap-3 border-t border-sand pt-4">
                       {t.image?.url && <img src={t.image.url} alt={t.image.alt || t.name} className="h-11 w-11 rounded-full object-cover" />}

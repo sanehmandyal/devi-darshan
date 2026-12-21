@@ -14,7 +14,7 @@ const SERVICE_FIELDS = ['title', 'shortDescription', 'description', 'icon', 'ima
 const DEST_FIELDS = ['name', 'category', 'shortDescription', 'description', 'location', 'mapQuery', 'image', 'isActive', 'order'];
 const FAQ_FIELDS = ['question', 'answer', 'isActive', 'order'];
 const VEHICLE_FIELDS = ['name', 'category', 'seats', 'luggage', 'ac', 'idealFor', 'description', 'features', 'image', 'isActive', 'order'];
-const TESTIMONIAL_FIELDS = ['name', 'location', 'route', 'quote', 'image', 'isActive', 'order'];
+const TESTIMONIAL_FIELDS = ['name', 'location', 'route', 'quote', 'rating', 'image', 'isActive', 'order'];
 
 const pick = (obj, keys) => Object.fromEntries(keys.filter((k) => obj[k] !== undefined).map((k) => [k, obj[k]]));
 

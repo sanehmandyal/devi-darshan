@@ -13,10 +13,7 @@ const VehiclesAdmin = lazy(() => import('./pages/ManageVehicles'));
 const DestinationsAdmin = lazy(() => import('./pages/ManageDestinations'));
 const FaqsAdmin = lazy(() => import('./pages/ManageFaqs'));
 const Content = lazy(() => import('./pages/Content'));
-const MediaLibrary = lazy(() => import('./pages/MediaLibrary'));
-const ManagePages = lazy(() => import('./pages/ManagePages'));
 const ManageTestimonials = lazy(() => import('./pages/ManageTestimonials'));
-const ManageUsers = lazy(() => import('./pages/ManageUsers'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 
 export default function AdminRoot() {
@@ -33,11 +30,8 @@ export default function AdminRoot() {
             <Route path="vehicles" element={<VehiclesAdmin />} />
             <Route path="destinations" element={<DestinationsAdmin />} />
             <Route path="faqs" element={<FaqsAdmin />} />
-            <Route path="pages" element={<ManagePages />} />
-            <Route path="media" element={<MediaLibrary />} />
             <Route path="testimonials" element={<ManageTestimonials />} />
             <Route path="content" element={<Content />} />
-            <Route path="users" element={<ManageUsers />} />
             <Route path="settings" element={<SettingsPage />} />
             <Route path="*" element={<Dashboard />} />
           </Route>

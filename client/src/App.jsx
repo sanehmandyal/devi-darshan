@@ -9,12 +9,12 @@ import { Loading } from './components/States';
 const About = lazy(() => import('./pages/About'));
 const Services = lazy(() => import('./pages/Services'));
 const Cars = lazy(() => import('./pages/Cars'));
+const VehicleDetail = lazy(() => import('./pages/VehicleDetail'));
 const Destinations = lazy(() => import('./pages/Destinations'));
 const Booking = lazy(() => import('./pages/Booking'));
 const Contact = lazy(() => import('./pages/Contact'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const Terms = lazy(() => import('./pages/Terms'));
-const CustomPage = lazy(() => import('./pages/CustomPage'));
 const AdminRoot = lazy(() => import('./admin/AdminRoot'));
 
 export default function App() {
@@ -27,13 +27,13 @@ export default function App() {
           <Route path="about" element={<About />} />
           <Route path="services" element={<Services />} />
           <Route path="cars" element={<Cars />} />
+          <Route path="cars/:slug" element={<VehicleDetail />} />
           <Route path="pilgrimage-tours" element={<Navigate to="/destinations" replace />} />
           <Route path="destinations" element={<Destinations />} />
           <Route path="book-taxi" element={<Booking />} />
           <Route path="contact" element={<Contact />} />
           <Route path="privacy-policy" element={<PrivacyPolicy />} />
           <Route path="terms-and-conditions" element={<Terms />} />
-          <Route path="p/:slug" element={<CustomPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { FolderOpen, Loader2, Upload, X } from 'lucide-react';
+import { Loader2, Upload, X } from 'lucide-react';
 import Modal from '../../components/Modal';
 import { Alert } from '../../components/States';
 import { adminApi } from '../adminApi';
 import { errorMessage } from '../../services/api';
-import MediaPickerModal from './MediaPickerModal';
 
 export const STATUS_STYLES = {
   Pending: 'bg-amber-100 text-amber-900',
@@ -87,12 +86,11 @@ export function Pagination({ pagination, onPage }) {
   );
 }
 
-// Upload to persistent Media Library (MongoDB or Cloudinary), drag-and-drop, pick from library, or paste URL.
+// Upload directly from admin device (stored permanently in MongoDB or Cloudinary), drag-and-drop, or paste URL.
 export function ImageInput({ label = 'Image', url, publicId, onChange, folder = 'site' }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [dragOver, setDragOver] = useState(false);
-  const [pickerOpen, setPickerOpen] = useState(false);
 
   const uploadFile = async (file) => {
     if (!file) return;
@@ -146,16 +144,12 @@ export function ImageInput({ label = 'Image', url, publicId, onChange, folder = 
               {busy ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />} {busy ? 'Uploading...' : 'Upload from device'}
               <input type="file" accept="image/*" className="sr-only" onChange={upload} disabled={busy} />
             </label>
-            <button type="button" className="btn btn-outline btn-sm" onClick={() => setPickerOpen(true)}>
-              <FolderOpen size={16} /> Media Library
-            </button>
           </div>
           <input className="field !py-2 text-sm" placeholder="...or paste an image URL (https:// or /images/...)" value={url || ''} onChange={(e) => onChange({ url: e.target.value, publicId: '' })} aria-label={`${label} URL`} />
           {err && <p className="error-text" role="alert">{err}</p>}
-          <p className="text-xs text-charcoal-soft">Supports JPG, PNG, WebP, AVIF, SVG (max 5 MB). Drag &amp; drop or choose from Media Library.</p>
+          <p className="text-xs text-charcoal-soft">Supports JPG, JPEG, PNG, WebP, AVIF, SVG (max 5 MB). Drag &amp; drop or choose from your device.</p>
         </div>
       </div>
-      <MediaPickerModal open={pickerOpen} onClose={() => setPickerOpen(false)} folder={folder} onSelect={(sel) => onChange({ url: sel.url, publicId: sel.publicId || '' })} />
     </div>
   );
 }
