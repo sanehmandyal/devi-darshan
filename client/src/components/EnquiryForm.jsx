@@ -5,7 +5,7 @@ import { publicApi, errorMessage } from '../services/api';
 import { useSite } from '../context/SiteContext';
 import { Alert } from './States';
 import { MOBILE_RULE, normalizeMobile } from '../utils/format';
-import { waLink } from '../utils/contact';
+import { waLink, enquiryWhatsAppText } from '../utils/contact';
 
 export default function EnquiryForm({ destination, onDone, defaultMessage = '' }) {
   const { settings } = useSite();
@@ -26,6 +26,10 @@ export default function EnquiryForm({ destination, onDone, defaultMessage = '' }
       const res = await publicApi.createEnquiry(payload);
       setLastPayload(payload);
       setSuccess(res.message);
+      if (settings.contact?.whatsappEnabled) {
+        const waUrl = waLink(settings, enquiryWhatsAppText(payload));
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      }
       reset();
       onDone?.();
     } catch (err) {
@@ -34,9 +38,7 @@ export default function EnquiryForm({ destination, onDone, defaultMessage = '' }
   };
 
   if (success) {
-    const waText = lastPayload
-      ? `Hello ${settings.business.name},\nName: ${lastPayload.name}\nMobile: ${lastPayload.mobile}\nEnquiry: ${lastPayload.message}`
-      : undefined;
+    const waText = lastPayload ? enquiryWhatsAppText(lastPayload) : undefined;
     return (
       <div role="status" className="rounded-md border border-forest-200 bg-forest-50 p-6 text-center">
         <CheckCircle2 className="mx-auto text-forest-600" size={36} aria-hidden="true" />

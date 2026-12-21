@@ -55,7 +55,12 @@ export default function BookingForm() {
       const payload = { ...values, mobile: normalizeMobile(values.mobile), passengers: Number(values.passengers) };
       if (!payload.destinationId) delete payload.destinationId;
       const res = await publicApi.createBooking(payload);
-      setDone({ booking: res.booking, message: res.message });
+      const fullBooking = { ...payload, ...res.booking };
+      setDone({ booking: fullBooking, message: res.message });
+      if (settings.contact?.whatsappEnabled) {
+        const waUrl = waLink(settings, bookingWhatsAppText(fullBooking, res.booking.bookingId));
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      }
       reset();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
