@@ -6,7 +6,7 @@ import { breadcrumbSchema, organizationSchema, taxiServiceSchema, webPageSchema,
 const LABELS = {
   about: 'About',
   services: 'Services',
-  pilgrimage: 'Pilgrimage Tours',
+  cars: 'Cars',
   destinations: 'Destinations',
   booking: 'Book a Taxi',
   contact: 'Contact',

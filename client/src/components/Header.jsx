@@ -10,7 +10,7 @@ export const NAV = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/services', label: 'Services' },
-  { to: '/pilgrimage-tours', label: 'Pilgrimage Tours' },
+  { to: '/cars', label: 'Cars' },
   { to: '/destinations', label: 'Destinations' },
   { to: '/contact', label: 'Contact' },
 ];

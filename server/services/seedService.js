@@ -318,5 +318,11 @@ export async function ensureStarterData() {
     settings.gallery = starterGallery;
     changed = true;
   }
+  if (settings.navigation?.items?.some((n) => n.path === '/pilgrimage-tours')) {
+    settings.navigation.items = settings.navigation.items.map((n) =>
+      n.path === '/pilgrimage-tours' ? { label: 'Cars', path: '/cars', visible: true } : n
+    );
+    changed = true;
+  }
   if (changed) await settings.save();
 }

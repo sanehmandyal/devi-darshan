@@ -17,10 +17,10 @@ export const SEO_DEFAULTS = {
     title: 'Taxi Services in Amb and Una, Himachal Pradesh',
     description: 'Local, Amb to Una, outstation, one-way, round-trip, family and airport transfer taxi services. Send a request to Devi Darshan Taxi Service in Amb.',
   },
-  pilgrimage: {
-    path: '/pilgrimage-tours',
-    title: 'Temple Tour Taxi in Himachal Pradesh | Chintpurni, Jwala Ji',
-    description: 'Enquire about taxi travel to Chintpurni, Jwala Ji, Baglamukhi, Naina Devi and Baba Balak Nath temples from Amb, Una with Devi Darshan Taxi Service.',
+  cars: {
+    path: '/cars',
+    title: 'Cars & Taxi Fleet in Amb, Himachal Pradesh | Devi Darshan Taxi Service',
+    description: 'Explore our Sedan, Ertiga 7-Seater, Toyota Innova Crysta, and Force Tempo Traveller fleet in Amb, Una, Himachal Pradesh.',
   },
   destinations: {
     path: '/destinations',

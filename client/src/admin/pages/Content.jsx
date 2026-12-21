@@ -9,7 +9,7 @@ const SEO_PAGES = [
   ['home', 'Home'],
   ['about', 'About'],
   ['services', 'Services'],
-  ['pilgrimage', 'Pilgrimage Tours'],
+  ['cars', 'Cars'],
   ['destinations', 'Destinations'],
   ['booking', 'Book a Taxi'],
   ['contact', 'Contact'],

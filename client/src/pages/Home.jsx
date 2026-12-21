@@ -116,8 +116,8 @@ export default function Home() {
             </div>
           ) : !loading && <EmptyState title="Destinations coming soon" />}
           <div className="mt-8 flex flex-wrap gap-5">
-            <Link to="/pilgrimage-tours" className="inline-flex items-center gap-2 font-semibold text-forest-700 underline-offset-4 hover:underline">Pilgrimage tours <ArrowRight size={18} aria-hidden="true" /></Link>
             <Link to="/destinations" className="inline-flex items-center gap-2 font-semibold text-forest-700 underline-offset-4 hover:underline">All destinations <ArrowRight size={18} aria-hidden="true" /></Link>
+            <Link to="/cars" className="inline-flex items-center gap-2 font-semibold text-forest-700 underline-offset-4 hover:underline">View all cars <ArrowRight size={18} aria-hidden="true" /></Link>
           </div>
         </div>
       </section>
