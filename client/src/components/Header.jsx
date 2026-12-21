@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, Phone, MessageCircle } from 'lucide-react';
+import { Menu, X, Phone, MessageCircle, ChevronRight } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
 import Logo from './Logo';
 import { BookButton, CallButton, WhatsAppButton } from './ContactButtons';
@@ -72,23 +72,55 @@ export default function Header() {
           <BookButton label={settings.home?.ctaBookLabel || 'Book Taxi'} className="btn btn-gold btn-sm" />
         </div>
 
-        <button type="button" className={`rounded-md p-2.5 lg:hidden ${solid ? 'text-forest-800' : 'text-cream'}`} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((o) => !o)}>
-          {open ? <X size={26} /> : <Menu size={26} />}
+        <button
+          type="button"
+          className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-200 active:scale-95 lg:hidden ${
+            solid
+              ? 'border-sand-dark bg-white text-forest-800 shadow-sm hover:border-gold hover:bg-cream'
+              : 'border-cream/35 bg-forest-900/45 text-cream backdrop-blur-sm hover:border-gold hover:bg-forest-900/70'
+          }`}
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
       </header>
 
       {open && (
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[4.5rem] z-40 overflow-y-auto bg-cream-50 lg:hidden">
-          <nav className="container-x flex flex-col py-4" aria-label="Mobile">
-            {navItems.map((n) => (
-              <NavLink key={n.to} to={n.to} end={n.to === '/'} className={({ isActive }) => `border-b border-sand py-4 font-display text-2xl ${isActive ? 'text-forest-700' : 'text-charcoal'}`}>{n.label}</NavLink>
-            ))}
-          </nav>
-          <div className="container-x grid gap-3 pb-10 pt-4">
-            <BookButton className="btn btn-primary" />
-            <CallButton className="btn btn-outline" showNumber />
-            <WhatsAppButton />
+        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[4.5rem] z-40 overflow-y-auto border-t border-sand-dark/60 bg-cream-50 lg:hidden">
+          <div className="container-x flex min-h-full flex-col justify-between py-5">
+            <nav className="flex flex-col gap-1.5" aria-label="Mobile">
+              {navItems.map((n) => (
+                <NavLink
+                  key={n.to}
+                  to={n.to}
+                  end={n.to === '/'}
+                  className={({ isActive }) =>
+                    `flex items-center justify-between rounded-2xl px-4 py-3.5 font-display text-lg font-semibold transition ${
+                      isActive
+                        ? 'bg-forest-700 text-cream-50 shadow-sm'
+                        : 'text-forest-900 hover:bg-sand/60'
+                    }`
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      <span>{n.label}</span>
+                      <ChevronRight size={18} className={isActive ? 'text-gold-light' : 'text-gold-dark'} aria-hidden="true" />
+                    </>
+                  )}
+                </NavLink>
+              ))}
+            </nav>
+
+            <div className="mt-6 grid gap-3 rounded-2xl border border-sand-dark/60 bg-white p-4 shadow-sm">
+              <BookButton label={settings.home?.ctaBookLabel || 'Book Taxi'} className="btn btn-gold" />
+              <CallButton className="btn btn-outline" showNumber />
+              <WhatsAppButton />
+            </div>
           </div>
         </div>
       )}
