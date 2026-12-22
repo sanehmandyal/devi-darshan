@@ -19,8 +19,8 @@ if (!site) {
   } catch { /* none */ }
 }
 if (!site) {
-  site = 'https://www.devidarshantaxi.in';
-  console.warn('\n[postbuild] VITE_SITE_URL is not set. Using https://www.devidarshantaxi.in for canonical URLs, sitemap, robots.txt, and llms.txt.\n');
+  site = 'https://www.ambandauratourtravel.in';
+  console.warn('\n[postbuild] VITE_SITE_URL is not set. Using https://www.ambandauratourtravel.in for canonical URLs, sitemap, robots.txt, and llms.txt.\n');
 }
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
